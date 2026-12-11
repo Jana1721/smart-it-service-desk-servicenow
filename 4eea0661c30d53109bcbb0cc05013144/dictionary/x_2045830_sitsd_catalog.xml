@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="c3bb86adc30d53109bcbb0cc05013177" label="Service Catalog Item" max_length="40" name="x_2045830_sitsd_catalog" type="collection">
+        <element choice="3" label="Category" max_length="40" name="category" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Network" sequence="30" value="network"/>
+                <element inactive_on_update="false" label="Hardware" sequence="10" value="hardware"/>
+                <element inactive_on_update="false" label="Other" sequence="70" value="other"/>
+                <element inactive_on_update="false" label="Software" sequence="20" value="software"/>
+                <element inactive_on_update="false" label="Security" sequence="60" value="security"/>
+                <element inactive_on_update="false" label="Email" sequence="50" value="email"/>
+                <element inactive_on_update="false" label="Access" sequence="40" value="access"/>
+            </choice>
+        </element>
+        <element label="Short Description" mandatory="true" max_length="200" name="short_description" type="string"/>
+        <element label="Description" max_length="4000" name="description" type="string"/>
+        <element label="Approval Required" max_length="40" name="approval_required" type="boolean"/>
+        <element default="0.00" label="Price" max_length="15" name="price" type="decimal"/>
+        <element label="Approval Group" max_length="40" name="approval_group" reference="sys_user_group" type="reference"/>
+        <element label="Fulfillment Group" max_length="40" name="fulfillment_group" reference="sys_user_group" type="reference"/>
+        <element label="Estimated Delivery" max_length="80" name="estimated_delivery" type="string"/>
+        <element display="true" label="Name" mandatory="true" max_length="120" name="name" type="string"/>
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+    </element>
+</database>

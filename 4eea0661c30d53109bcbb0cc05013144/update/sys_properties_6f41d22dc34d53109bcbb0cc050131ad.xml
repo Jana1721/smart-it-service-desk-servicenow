@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>If true, portal css would be in rem units</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>glide.service_portal.resize_text.smart-support.enable_rem_conversion</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:51:58</sys_created_on>
+        <sys_id>6f41d22dc34d53109bcbb0cc050131ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.service_portal.resize_text.smart-support.enable_rem_conversion</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_properties_6f41d22dc34d53109bcbb0cc050131ad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:51:58</sys_updated_on>
+        <type>boolean</type>
+        <value>true</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=6f41d22dc34d53109bcbb0cc050131ad"/>
+</record_update>

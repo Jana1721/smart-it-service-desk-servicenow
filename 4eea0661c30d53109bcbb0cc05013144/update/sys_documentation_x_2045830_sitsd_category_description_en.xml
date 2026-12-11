@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="description" label="Description" language="en" table="x_2045830_sitsd_category">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <help/>
+            <hint/>
+            <label>Description</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_category</name>
+            <plural>Descriptions</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:27:44</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Description</sys_name>
+            <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+            <sys_update_name>sys_documentation_x_2045830_sitsd_category_description_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:27:44</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

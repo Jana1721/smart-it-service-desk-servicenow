@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_2045830_sitsd_ticket">x_2045830_sitsd_ticket</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>SDTKT</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+        <sys_id>847c8e21c34d53109bcbb0cc05013191</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SDTKT</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_number_847c8e21c34d53109bcbb0cc05013191</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+    </sys_number>
+</record_update>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2045830_sitsd_ticket</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>SITSD Ticket Activity Logging</name>
+        <order>400</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    function logAct(type, msg, internal) {
+        var act = new GlideRecord("x_2045830_sitsd_activity");
+        act.initialize();
+        act.setValue("ticket", current.getUniqueValue());
+        act.setValue("activity_type", type);
+        act.setValue("message", msg);
+        act.setValue("is_internal", Boolean(internal));
+        act.setValue("created_by", gs.getUserID());
+        act.setValue("created_at", new GlideDateTime().getValue());
+        act.insert();
+    }
+    if (current.isNewRecord()) {
+        logAct("status_change", "Ticket " + current.number + " created. Priority: " + current.priority.getDisplayValue() + ", State: " + current.state.getDisplayValue(), false);
+        if (!gs.nil(current.assignment_group)) {
+            logAct("assignment_change", "Assigned to group " + current.assignment_group.getDisplayValue() + (gs.nil(current.assigned_to) ? "" : " / agent " + current.assigned_to.getDisplayValue()), true);
+        }
+        return;
+    }
+    if (current.state.changes()) {
+        logAct("status_change", "State changed from " + previous.state.getDisplayValue() + " to " + current.state.getDisplayValue(), false);
+    }
+    if (current.assignment_group.changes() || current.assigned_to.changes()) {
+        logAct("assignment_change", "Assignment updated -> Group: " + (current.assignment_group.getDisplayValue() || "Unassigned") + ", Agent: " + (current.assigned_to.getDisplayValue() || "Unassigned"), true);
+    }
+    if (current.priority.changes()) {
+        logAct("system_notification", "Priority updated from " + previous.priority.getDisplayValue() + " to " + current.priority.getDisplayValue(), true);
+    }
+    if (current.sla_breached.changesTo(true)) {
+        logAct("system_notification", "SLA target breached for ticket " + current.number, true);
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:42:28</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>202f4ee5c34d53109bcbb0cc050131fa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SITSD Ticket Activity Logging</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_202f4ee5c34d53109bcbb0cc050131fa</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:42:28</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=202f4ee5c34d53109bcbb0cc050131fa"/>
+</record_update>

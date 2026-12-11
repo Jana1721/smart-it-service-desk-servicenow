@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="6ebbc2adc30d53109bcbb0cc0501313d" label="Support Category" max_length="40" name="x_2045830_sitsd_category" type="collection">
+        <element label="Description" max_length="500" name="description" type="string"/>
+        <element choice="1" default="3" label="Default Priority" max_length="40" name="default_priority" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="20" value="2"/>
+                <element inactive_on_update="false" label="Low" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="Critical" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="Medium" sequence="30" value="3"/>
+            </choice>
+        </element>
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Default Assignment Group" max_length="40" name="default_assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Parent Category" max_length="40" name="parent_category" reference="x_2045830_sitsd_category" type="reference"/>
+    </element>
+</database>

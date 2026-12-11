@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2045830_sitsd_ticket</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>SITSD Auto Ticket Number &amp; Defaults</name>
+        <order>90</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    if (gs.nil(current.number)) {
+        current.number = new TicketNumberUtil().getNextNumber("x_2045830_sitsd_ticket");
+    }
+    if (gs.nil(current.opened_by)) current.opened_by = gs.getUserID();
+    var isStaff = new TicketAccessUtil().isAgent();
+    if (gs.nil(current.requested_for) || !isStaff) {
+        if (!isStaff && !gs.nil(current.requested_for) && current.requested_for != gs.getUserID()) {
+            current.requested_for = gs.getUserID();
+        } else if (gs.nil(current.requested_for)) {
+            current.requested_for = gs.getUserID();
+        }
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:39:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>036e86a5c34d53109bcbb0cc050131f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SITSD Auto Ticket Number &amp; Defaults</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_036e86a5c34d53109bcbb0cc050131f0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:39:22</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=036e86a5c34d53109bcbb0cc050131f0"/>
+</record_update>

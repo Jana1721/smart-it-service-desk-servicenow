@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.ServiceRequestUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Handles service request submission, duplicate prevention, approval fulfillment, and rejection.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ServiceRequestUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ServiceRequestUtil = Class.create();
+ServiceRequestUtil.prototype = {
+    initialize: function() {},
+    _isTrue: function(v) { return v == "1" || v === "true" || v === true; },
+    hasDuplicateOpenRequest: function(requestedForId, catalogItemId) {
+        if (!requestedForId || !catalogItemId) return false;
+        var req = new GlideRecord("x_2045830_sitsd_request");
+        req.addQuery("requested_for", requestedForId);
+        req.addQuery("catalog_item", catalogItemId);
+        req.addQuery("state", "NOT IN", "fulfilled,rejected,cancelled");
+        req.setLimit(1);
+        req.query();
+        return req.hasNext();
+    },
+    createRequest: function(catalogItemId, requestedForId, description) {
+        var userId = requestedForId || gs.getUserID();
+        var item = new GlideRecordSecure("x_2045830_sitsd_catalog");
+        if (!item.get(catalogItemId) || !this._isTrue(item.getValue("active"))) {
+            return { success: false, message: "Selected catalog item is unavailable." };
+        }
+        if (this.hasDuplicateOpenRequest(userId, catalogItemId)) {
+            return { success: false, message: "An open request for this catalog item already exists for this employee." };
+        }
+        var needsApproval = this._isTrue(item.getValue("approval_required"));
+        var req = new GlideRecord("x_2045830_sitsd_request");
+        req.initialize();
+        req.setValue("requested_for", userId);
+        req.setValue("requested_by", gs.getUserID());
+        req.setValue("catalog_item", catalogItemId);
+        req.setValue("short_description", item.getValue("name"));
+        req.setValue("description", description || item.getValue("short_description"));
+        req.setValue("requested_date", new GlideDateTime().getValue());
+        req.setValue("approval", needsApproval ? "requested" : "not_requested");
+        req.setValue("state", needsApproval ? "awaiting_approval" : "in_fulfillment");
+        req.setValue("assignment_group", needsApproval ? item.getValue("approval_group") : item.getValue("fulfillment_group"));
+        var sysId = req.insert();
+        if (!sysId) return { success: false, message: "Failed to submit service request." };
+        req.get(sysId);
+        return { success: true, sys_id: sysId, number: req.getValue("number"), message: "Request submitted." };
+    },
+    approveRequest: function(requestGr) {
+        if (!requestGr || !requestGr.isValidRecord()) return false;
+        var item = new GlideRecord("x_2045830_sitsd_catalog");
+        var hasItem = item.get(requestGr.getValue("catalog_item"));
+        requestGr.setValue("approval", "approved");
+        requestGr.setValue("state", "in_fulfillment");
+        requestGr.setValue("approved_date", new GlideDateTime().getValue());
+        if (hasItem && !gs.nil(item.getValue("fulfillment_group"))) {
+            requestGr.setValue("assignment_group", item.getValue("fulfillment_group"));
+        }
+        if (gs.nil(requestGr.getValue("related_ticket"))) {
+            var tkt = new GlideRecord("x_2045830_sitsd_ticket");
+            tkt.initialize();
+            tkt.setValue("short_description", "Fulfill: " + requestGr.getValue("short_description"));
+            tkt.setValue("description", requestGr.getValue("description"));
+            tkt.setValue("requested_for", requestGr.getValue("requested_for"));
+            tkt.setValue("opened_by", requestGr.getValue("requested_by"));
+            tkt.setValue("ticket_type", "service_request");
+            tkt.setValue("source", "catalog");
+            tkt.setValue("category", hasItem ? item.getValue("category") : "other");
+            tkt.setValue("assignment_group", requestGr.getValue("assignment_group"));
+            var tktId = tkt.insert();
+            if (tktId) requestGr.setValue("related_ticket", tktId);
+        }
+        requestGr.update();
+        return true;
+    },
+    rejectRequest: function(requestGr, reason) {
+        if (!requestGr || !requestGr.isValidRecord() || !reason) return false;
+        requestGr.setValue("approval", "rejected");
+        requestGr.setValue("state", "rejected");
+        requestGr.setValue("rejection_reason", reason);
+        requestGr.update();
+        return true;
+    },
+    type: "ServiceRequestUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:37:59</sys_created_on>
+        <sys_id>fa1e4665c34d53109bcbb0cc050131b2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ServiceRequestUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_fa1e4665c34d53109bcbb0cc050131b2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:16:05</sys_updated_on>
+    </sys_script_include>
+</record_update>

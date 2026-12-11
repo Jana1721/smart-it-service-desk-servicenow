@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketNumberUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Generates unique padded auto-numbers (SDTKT, SDREQ, SDKB) for Smart IT Service Desk tables.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketNumberUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketNumberUtil = Class.create();
+TicketNumberUtil.prototype = {
+    initialize: function() {},
+    PREFIX_MAP: {
+        "x_2045830_sitsd_ticket": "SDTKT",
+        "x_2045830_sitsd_request": "SDREQ",
+        "x_2045830_sitsd_knowledge": "SDKB"
+    },
+    getNextNumber: function(tableName) {
+        var prefix = this.PREFIX_MAP[tableName];
+        if (!prefix) return "";
+        var digits = 7;
+        var nextSeq = 1000;
+        var gr = new GlideRecord(tableName);
+        gr.addQuery("number", "STARTSWITH", prefix);
+        gr.orderByDesc("number");
+        gr.setLimit(1);
+        gr.query();
+        if (gr.next()) {
+            var lastNum = gr.getValue("number") || "";
+            var parsed = parseInt(lastNum.substring(prefix.length), 10);
+            if (!isNaN(parsed) && parsed >= nextSeq) nextSeq = parsed + 1;
+        }
+        for (var i = 0; i < 25; i++) {
+            var cand = prefix + this._padZero(nextSeq + i, digits);
+            var chk = new GlideRecord(tableName);
+            chk.addQuery("number", cand);
+            chk.setLimit(1);
+            chk.query();
+            if (!chk.hasNext()) return cand;
+        }
+        return prefix + String(new Date().getTime()).slice(-digits);
+    },
+    _padZero: function(num, size) {
+        var s = String(num);
+        while (s.length < size) s = "0" + s;
+        return s;
+    },
+    type: "TicketNumberUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:35:11</sys_created_on>
+        <sys_id>3d7dcee1c34d53109bcbb0cc05013107</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TicketNumberUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_3d7dcee1c34d53109bcbb0cc05013107</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:35:11</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>$brand-primary: #0b5ed7;
+$body-bg: #f4f7fb;
+$text-color: #1f2933;
+$navbar-default-bg: #0b5ed7;
+$panel-bg: #ffffff;
+.sitsd-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(15,23,42,0.05); margin-bottom: 18px; }
+.sitsd-hero { background: linear-gradient(135deg, #0a3678 0%, #0b5ed7 100%); color: #fff; border-radius: 10px; padding: 32px 28px; margin: 20px 0; }
+.sitsd-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }</css_variables>
+        <footer/>
+        <footer_fixed>false</footer_fixed>
+        <header display_value="Smart Support Header">1f415ee1c34d53109bcbb0cc05013186</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>Smart Support Corporate Theme</name>
+        <navbar_fixed>false</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:51:57</sys_created_on>
+        <sys_id>1341922dc34d53109bcbb0cc050131a2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Corporate Theme</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_theme_1341922dc34d53109bcbb0cc050131a2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:51:57</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+</record_update>

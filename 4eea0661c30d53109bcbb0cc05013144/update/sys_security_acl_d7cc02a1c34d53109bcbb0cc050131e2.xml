@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>false</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Allow read for all fields in x_2045830_sitsd_knowledge, for users with roles (x_2045830_sitsd.manager, x_2045830_sitsd.agent, x_2045830_sitsd.admin, x_2045830_sitsd.employee).</description>
+        <local_or_existing>Existing</local_or_existing>
+        <name>x_2045830_sitsd_knowledge.*</name>
+        <operation display_value="read">read</operation>
+        <script/>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:32:17</sys_created_on>
+        <sys_id>d7cc02a1c34d53109bcbb0cc050131e2</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>x_2045830_sitsd_knowledge.*</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_security_acl_d7cc02a1c34d53109bcbb0cc050131e2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:32:18</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+</record_update>

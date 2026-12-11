@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="feedback_category" table="x_2045830_sitsd_feedback" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>feedback_category</element>
+            <name>x_2045830_sitsd_feedback</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>feedback_category</sys_name>
+            <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+            <sys_update_name>sys_choice_x_2045830_sitsd_feedback_feedback_category</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>feedback_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Overall Satisfaction</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_feedback</name>
+            <sequence>10</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>overall</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>feedback_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Response Speed</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_feedback</name>
+            <sequence>20</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>response_speed</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>feedback_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Resolution Quality</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_feedback</name>
+            <sequence>30</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>resolution_quality</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>feedback_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Agent Professionalism</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_feedback</name>
+            <sequence>40</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>agent_professionalism</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>feedback_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Portal Experience</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_feedback</name>
+            <sequence>50</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>portal_experience</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

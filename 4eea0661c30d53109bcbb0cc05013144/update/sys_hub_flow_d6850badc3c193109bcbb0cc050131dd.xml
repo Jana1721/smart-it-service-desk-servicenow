@@ -1,0 +1,1165 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>30000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>sitsd_ticket_assignment</internal_name>
+        <label_cache>[{"name":"trigger.current.assigned_to","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To","reference":"sys_user","reference_display":"Assigned To","type":"reference","base_type":"reference","parent_table_name":"x_2045830_sitsd_ticket","column_name":"assigned_to","usedInstances":{"cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37":["condition"]}},{"name":"trigger.current","label":"Trigger - Record Updated➛Support Ticket Record","reference":"x_2045830_sitsd_ticket","reference_display":"Support Ticket","type":"reference","base_type":"reference","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["record"],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["ticket"]},"attributes":{}},{"name":"trigger.current.assigned_to.email","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["ah_to"]}},{"name":"trigger.current.number","label":"Trigger - Record Updated➛Support Ticket Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_2045830_sitsd_ticket","column_name":"number","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["ah_subject"]}},{"name":"trigger.current.assignment_group.name","label":"Trigger - Record Updated➛Support Ticket Record➛Assignment Group➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user_group","column_name":"name","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["message"]}},{"name":"trigger.current.assigned_to.name","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user","column_name":"name","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["message"]}},{"name":"trigger.current.sys_id","label":"Trigger - Record Updated➛Support Ticket Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2045830_sitsd_ticket","column_name":"sys_id","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null]}}]</label_cache>
+        <master_snapshot>e95d03e5c34593109bcbb0cc050131f2</master_snapshot>
+        <master_snapshot_digest/>
+        <name>SITSD Ticket Assignment</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>715d43e5c34593109bcbb0cc0501315f</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d6850badc3c193109bcbb0cc050131dd</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>SITSD Ticket Assignment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_hub_flow_d6850badc3c193109bcbb0cc050131dd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:16</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>425d43e5c34593109bcbb0cc050131ee</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_variable_value action="delete_multiple" query="document_key=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_2045830_sitsd_ticket">assignment_groupVALCHANGES^ORassigned_toVALCHANGES<item endquery="false" field="assignment_group" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="false" field="assigned_to" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>false</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>715d43e5c34593109bcbb0cc0501315f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <table>x_2045830_sitsd_ticket</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>d6850badc3c193109bcbb0cc050131dd</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:16</sys_created_on>
+        <sys_id>7d5d43e5c34593109bcbb0cc0501315f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:16</sys_updated_on>
+        <trigger display_value="">715d43e5c34593109bcbb0cc0501315f</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN7d5d43e5c34593109bcbb0cc0501315f"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN12854be5c30593109bcbb0cc0501312a"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>d6850badc3c193109bcbb0cc050131dd</id>
+        <name>SITSD Ticket Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:09</sys_created_on>
+        <sys_id>12854be5c30593109bcbb0cc0501312a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:40:09</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=12854be5c30593109bcbb0cc0501312a"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN7495cbe5c30593109bcbb0cc05013180,7895cbe5c30593109bcbb0cc0501314f,f095cbe5c30593109bcbb0cc050131a4"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</model>
+        <model_id>d6850badc3c193109bcbb0cc050131dd</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>7495cbe5c30593109bcbb0cc05013180</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=7495cbe5c30593109bcbb0cc05013180"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</model>
+        <model_id>d6850badc3c193109bcbb0cc050131dd</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>7895cbe5c30593109bcbb0cc0501314f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=7895cbe5c30593109bcbb0cc0501314f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</model>
+        <model_id>d6850badc3c193109bcbb0cc050131dd</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>f095cbe5c30593109bcbb0cc050131a4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:40:20</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f095cbe5c30593109bcbb0cc050131a4"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN20954fa1c3c193109bcbb0cc05013111"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:19</sys_created_on>
+        <sys_id>20954fa1c3c193109bcbb0cc05013111</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN078b47e1c34593109bcbb0cc050131ce,6cf7832dc30593109bcbb0cc050131c8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:06:26</sys_created_on>
+        <sys_id>078b47e1c34593109bcbb0cc050131ce</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <ui_id>3a854d92-ba4e-46c8-b93e-545fdea806ad</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVUW/aMBD+K1GesyghFFHekCb2tFbapr50xXLiI7Hm2JntUBjiv+/sOJS2Q6qmSdM0nvDd+bvvO38c94eYs3gRz3LIrq7zWVXkRTHJssl8mpezoswnrKAA0ziJJW0BKy0tBRB/SOItFb0L7sgkm17Ni4wYbg0jtLJ8y+0eSxg3naD7u1D5hVffwEbLp4Kq4YJpkPHi/iGJO6oR2oKOF4cXKbvvgAhagnA4jkZ0M9B4q4Rnly9Icl1expRmjlCWxLCzIBlgvw0VBpK4pZJRq/Q+XljdY0ADZbdS7E8VDZcWARGmAdEN31q6M/wH9pln7sYGUGQFQ+50JGF0Q7hqFK/gtrNcySHiKYakEn0rbwY5buiwob2w49Ax0hvEg86Rd3QCt83nRj1+GhuuuPQ6Q1KoiorTiVqredlbMO5lQECLQKSlXcdlTTqtttxfRi5tWgs8pBuhHrGp4bVMnSOUTHFWNF1h/L0P31HNnYqPCIOXj149+d67voOOwJgMorHAVJp31vsHArljMrqYQXZ90QJ5+fTk3rjmzMHW+/Jrn2UFOxxQal2DTqte42Ts8bgeHU2cP4YyapwEP4aqobKGdYWPbwHtH4DW3BB8fdCSiiHi+a5bMIbWAWZ5gomksnzDgUXvfAqiD1r13SJ6RSg96127mtTpOh6TKFrWGLx8BdlZFapf/zr/0yn85gqCFmdnIRqml7zZgyPAioNg5hemHHdQaEC2oUHYQ/mf30P5LPOfv7ONBsb/2DI6+4e4sJYefgLoQQ3hXgcAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=078b47e1c34593109bcbb0cc050131ce"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id>cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:50:42</sys_created_on>
+        <sys_id>6cf7832dc30593109bcbb0cc050131c8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <ui_id>d37cb069-c1d5-49e3-9184-361c4a6e7e63</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6cf7832dc30593109bcbb0cc050131c8"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=d6850badc3c193109bcbb0cc050131dd^sys_idNOT INfeb7cbe9c30593109bcbb0cc050131ac"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">595d03e5c34593109bcbb0cc050131a9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:49:45</sys_created_on>
+        <sys_id>feb7cbe9c30593109bcbb0cc050131ac</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:13</sys_updated_on>
+        <ui_id>cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VUWvbMBD+K8HPxthOE9a8hW6FwtqMJRTGKOYsnx0xWfIkOWkW8t93suw0rOnWjj3uzfpOd/d9p+/wPlCtbVprVmpuDK9kMPv6EAZcOoy+9wEvgllQxlAmlyxh43Q6TuM4fXeR5NNxnqTFGBDGQRhIqJFuMiULbrmSWQeEwQZE6wLzCqUdcTPyfbCgWMFNI2B3/5srbM1FobHn1YCmqhZ1MNv/ErK7BjMBOQqqtLSay4rSX8t+SLwa6I8+dsjLulw/ws3QSenC0UriMMBHi7Ig+rMShMEwqEEWYJXeHRGNUCykeALWXFoqR4XWKBr/VcOj4T+oSzqZuJQSSS1DHzwes36KHmZrxRkuGkfVIxZy0ecwJdpa3nlFbv5YQivsMH9CWkP1sHH0HZ+eXLlcq+3noeE1l53UPigUA3E8gaWB5K1F454IBdZUKKuhaWhMWaPVhnfJxKWOKkGHqBRqS03dk0fAHPGIpgXRNeHvO/geNHcqbqkMJXuaORjOss6pVM5qknDoxpJ9bx0hL7CXkvlp0AXDNG/snPpssGd9CHubX8KknCTx5LxRLqZn7HDi8P2epFcV6oi1miZlI+h9nFl1ONws7xarD7efVl+eO/8tqf9iI14h9NlGnBf/whqkf1gD91xv3oI4jv+vwekacJN5O/fauuZ/vQUPzsq+g/EOKpBxQ0RWDrsZ/gkusCMrcHYKbZX+5iQ8YYefsxWuRF0GAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN5a5b47a1c34593109bcbb0cc0501312b,9a5b47a1c34593109bcbb0cc0501312c,de5b47a1c34593109bcbb0cc0501312c"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>d6850badc3c193109bcbb0cc050131dd</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.assignment_group.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:05:34</sys_created_on>
+        <sys_id>5a5b47a1c34593109bcbb0cc0501312b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:05:34</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>5d05c1f0-1845-4ca6-a095-58025250b7f3</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>d6850badc3c193109bcbb0cc050131dd</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.sys_id}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:05:34</sys_created_on>
+        <sys_id>9a5b47a1c34593109bcbb0cc0501312c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:05:34</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>2306e2be-c4c1-4a75-a973-9918f325ccdf</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>d6850badc3c193109bcbb0cc050131dd</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.assigned_to.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:05:34</sys_created_on>
+        <sys_id>de5b47a1c34593109bcbb0cc0501312c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:05:34</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>41c1c071-6ff2-4bf1-823f-c14b8d303163</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>7095cbe5c30593109bcbb0cc05013187</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:40:20</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>bc95cbe5c30593109bcbb0cc050131ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:40:20</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 08:40:20</sys_created_on>
+        <sys_id>f895cbe5c30593109bcbb0cc0501316f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:40:20</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_d6850badc3c193109bcbb0cc050131dd"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>30000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>sitsd_ticket_assignment</internal_name>
+        <label_cache>[{"name":"trigger.current.assigned_to","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2045830_sitsd_ticket","column_name":"assigned_to","usedInstances":{"cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37":["condition"]}},{"name":"trigger.current","label":"Trigger - Record Updated➛Support Ticket Record","reference":"x_2045830_sitsd_ticket","reference_display":"Support Ticket","type":"reference","base_type":"reference","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["record"],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["ticket"]},"attributes":{}},{"name":"trigger.current.assigned_to.email","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["ah_to"]}},{"name":"trigger.current.number","label":"Trigger - Record Updated➛Support Ticket Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_2045830_sitsd_ticket","column_name":"number","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":["ah_subject"]}},{"name":"trigger.current.assignment_group.name","label":"Trigger - Record Updated➛Support Ticket Record➛Assignment Group➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user_group","column_name":"name","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["message"]}},{"name":"trigger.current.assigned_to.name","label":"Trigger - Record Updated➛Support Ticket Record➛Assigned To➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user","column_name":"name","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null],"3a854d92-ba4e-46c8-b93e-545fdea806ad":["message"]}},{"name":"trigger.current.sys_id","label":"Trigger - Record Updated➛Support Ticket Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_2045830_sitsd_ticket","column_name":"sys_id","usedInstances":{"d37cb069-c1d5-49e3-9184-361c4a6e7e63":[null]}}]</label_cache>
+        <master>true</master>
+        <name>SITSD Ticket Assignment</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="SITSD Ticket Assignment">d6850badc3c193109bcbb0cc050131dd</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e95d03e5c34593109bcbb0cc050131f2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:14</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_variable_value action="delete_multiple" query="document_key=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN295d03e5c34593109bcbb0cc050131f3"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>e95d03e5c34593109bcbb0cc050131f2</id>
+        <name>SITSD Ticket Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:14</sys_created_on>
+        <sys_id>295d03e5c34593109bcbb0cc050131f3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:14</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=295d03e5c34593109bcbb0cc050131f3"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN2d5d43e5c34593109bcbb0cc05013107,ad5d03e5c34593109bcbb0cc050131f4,ed5d43e5c34593109bcbb0cc0501311f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</model>
+        <model_id>e95d03e5c34593109bcbb0cc050131f2</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:14</sys_created_on>
+        <sys_id>2d5d43e5c34593109bcbb0cc05013107</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:14</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2d5d43e5c34593109bcbb0cc05013107"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</model>
+        <model_id>e95d03e5c34593109bcbb0cc050131f2</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:14</sys_created_on>
+        <sys_id>ad5d03e5c34593109bcbb0cc050131f4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:14</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ad5d03e5c34593109bcbb0cc050131f4"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</model>
+        <model_id>e95d03e5c34593109bcbb0cc050131f2</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>ed5d43e5c34593109bcbb0cc0501311f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ed5d43e5c34593109bcbb0cc0501311f"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN655d43e5c34593109bcbb0cc0501313a"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>655d43e5c34593109bcbb0cc0501313a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN615d43e5c34593109bcbb0cc05013138,6d5d43e5c34593109bcbb0cc05013136"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>615d43e5c34593109bcbb0cc05013138</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <ui_id>3a854d92-ba4e-46c8-b93e-545fdea806ad</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K5GfsyghFLW8Va3Yy9ZK68RLVyJj3wRrjp3ZTgtD/Pddx4aitmibtJdqPOH75XMOx5f7LRGcTMmkgPzsopiwsijLUZ6PzsfFclIuixEvKcCYpETRFrDS0aWEajik5JHK3gfX1Sgfn52XeWWFs7yizIlH4TZYwoXtJN3MY+VXwb6DSy6fC9hKSG5Aken9Q0o6anC0A0Om2xepPwUq6RKkv8ojPQHcbbo3Y5+Oe5ObkNCGezx5SmDtQHFAIDWVFlLSUsWp02ZDps70GDBA+a2Sm0PFSiiHA3HMCmQXvrV0bcVPBHCe+44akCODkDscq6hcCNfX1NE7vIO53sRSttKCgQ3qcKhpL93VcSwU3HZOaBVaBsKxW8u+VTdBHHIYsP+hMNJbBAGdZ+w5REL13Uo/fdmjnAk1iBOTUjMqDyfqnBHL3nk8WwISWhxUtbTrhGqqzuhHMTQjljZrJB6yWuonvNSKRmXeRVplKDDNZhi/HsJzaoRn8RnHYPMuJXZjryS19pkLilj96D2SwCxyqIIMvoUZ0bnBhRDh7tL9W+CQX5y0WLF8ttRgf3v0Dtzg7m99npd8u0XyTQMmY71Brdxut9i/i8p7LZQhbiQ1CMNWVDWwYOghB/iI4qCFsBWaCIyiMkQGvIsWrKVNHHN5GJMo7UQtgCcfhhQkH43uu2nyClB2dHfjazLPa7dLk+SyweDpFkTndKx+/cb/UxX+cpH93mX7RTYTILl9w3b7LQYtyu+gCjZ8scliMpnHZNxmxb/fZsUkHz7vaKcFmu9+pR39j51Ybg+/AKH2HVPqBwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=615d43e5c34593109bcbb0cc05013138"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id>cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>6d5d43e5c34593109bcbb0cc05013136</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <ui_id>d37cb069-c1d5-49e3-9184-361c4a6e7e63</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6d5d43e5c34593109bcbb0cc05013136"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN2d5d43e5c34593109bcbb0cc05013132"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">595d03e5c34593109bcbb0cc050131a9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SITSD Ticket Assignment">e95d03e5c34593109bcbb0cc050131f2</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>2d5d43e5c34593109bcbb0cc05013132</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <ui_id>cd5d5a6b-d0ed-4e68-ba7d-102ae280bb37</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1V0W7aMBT9FeTnKEqgoJU3RFepUlumgSpNUxXdOE6w5tiZ7UBZxL/vOk4AtWwr2h73hs/1vfecEx/REFXbqrZmpWbG8EKS6dfngHDpMPzdEJ6RKckjyONrGtPRcDIaRtHww1WcTkZpPMxGwGBEAiKhZHiTKplxy5VMWiAgGxC1K8wKJu2Am4HfwzKsZdxUAnZPv7lC11xkmnW8KtA41TJNps2r0nt5CkiZwKvznujgvkV+rcDuKocbq7ksuvN9N2XZg0pnjlUcBYS9WCYzZD/NQRgWkBJkBlbp3QHRDLKFFEdgzaXFcThozUTlf5XwYvgPXD0cj11LzlAsZb54OCadiR7Ob8ACkqqprXV3la4Vp8x4mzKWQy3s/BTzFxaVE+1bLKSi71aiLuWj94YcBvTfDJHaIAlWOc1ORKcoX67V9nPP8pbL1p+uKBQFcTiBRRfT2jo+DWGClTgoKaGq0Nuk0mrD22bkUoaFwEOYC7XFpe6ZhEAd8RAthvAW8ZsWfgLNnYoHHIPNnmYKhtOkfd04Dm1iZB8QszNzAcYcRaK7yffaUfSSO3GJ98e1UM0rO8PNG9bp2AddWK5hnI/jaHz+EV5Nzjy1k5w0DZpRFEyHtNbonQ2hS0Ni1X5/t3xcrD4+fFp9eZufS1ovy9U7JL3J1XmZl4Rp+Icwue93cZaiKPofpr8OEzeJj0CnrV3+D7P07ALhdx68ptwgtZXD7vr/J1fY4TPj9BTaKv3NiTpi+5/VoFuO6QYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=e95d03e5c34593109bcbb0cc050131f2^sys_idNOT IN295d43e5c34593109bcbb0cc0501313a,ad5d43e5c34593109bcbb0cc0501313a,e95d43e5c34593109bcbb0cc0501313a"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e95d03e5c34593109bcbb0cc050131f2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.assignment_group.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>295d43e5c34593109bcbb0cc0501313a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>5d05c1f0-1845-4ca6-a095-58025250b7f3</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e95d03e5c34593109bcbb0cc050131f2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.assigned_to.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>ad5d43e5c34593109bcbb0cc0501313a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>41c1c071-6ff2-4bf1-823f-c14b8d303163</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e95d03e5c34593109bcbb0cc050131f2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{trigger.current.sys_id}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>e95d43e5c34593109bcbb0cc0501313a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>2306e2be-c4c1-4a75-a973-9918f325ccdf</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>215d43e5c34593109bcbb0cc05013127</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:14</sys_created_on>
+        <sys_id>295d43e5c34593109bcbb0cc05013103</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:14</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:15</sys_created_on>
+        <sys_id>e95d43e5c34593109bcbb0cc0501311b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:15</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_e95d03e5c34593109bcbb0cc050131f2"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>d6850badc3c193109bcbb0cc050131dd</sys_id>
+        <latest_snapshot>e95d03e5c34593109bcbb0cc050131f2</latest_snapshot>
+        <compiler_build/>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=d6850badc3c193109bcbb0cc050131dd^sys_idNOT IN755d43e5c34593109bcbb0cc05013160"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.Every</binding_strategy>
+        <plan/>
+        <plan_id>d6850badc3c193109bcbb0cc050131dd</plan_id>
+        <snapshot>e95d03e5c34593109bcbb0cc050131f2</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:14:16</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>755d43e5c34593109bcbb0cc05013160</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:14:16</sys_updated_on>
+        <trigger display_value="">715d43e5c34593109bcbb0cc0501315f</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=d6850badc3c193109bcbb0cc050131dd"/>
+</record_update>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location) {
+    var c = this;
+    c.kbQuery = "";
+    c.searchKB = function() {
+        $location.url("?id=sitsd_kb&q=" + encodeURIComponent(c.kbQuery || ""));
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-home-hub</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Home Hub</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[data.userName = gs.getUserDisplayName();
+data.openTickets = [];
+data.recentTickets = [];
+data.categories = [];
+data.openCount = 0;
+var uid = gs.getUserID();
+var openGr = new GlideRecordSecure("x_2045830_sitsd_ticket");
+var oq = openGr.addQuery("requested_for", uid);
+oq.addOrCondition("opened_by", uid);
+openGr.addQuery("state", "NOT IN", "resolved,closed,cancelled");
+openGr.orderByDesc("sys_updated_on");
+openGr.setLimit(5);
+openGr.query();
+while (openGr.next()) {
+    data.openTickets.push({
+        sys_id: openGr.getUniqueValue(),
+        number: openGr.getValue("number"),
+        short_description: openGr.getValue("short_description"),
+        state_label: openGr.getDisplayValue("state"),
+        priority_label: openGr.getDisplayValue("priority"),
+        updated: openGr.getDisplayValue("sys_updated_on")
+    });
+}
+var cntAgg = new GlideAggregate("x_2045830_sitsd_ticket");
+var cq = cntAgg.addQuery("requested_for", uid);
+cq.addOrCondition("opened_by", uid);
+cntAgg.addQuery("state", "NOT IN", "resolved,closed,cancelled");
+cntAgg.addAggregate("COUNT");
+cntAgg.query();
+data.openCount = cntAgg.next() ? (parseInt(cntAgg.getAggregate("COUNT"), 10) || 0) : 0;
+var recGr = new GlideRecordSecure("x_2045830_sitsd_ticket");
+var rq = recGr.addQuery("requested_for", uid);
+rq.addOrCondition("opened_by", uid);
+recGr.orderByDesc("sys_created_on");
+recGr.setLimit(5);
+recGr.query();
+while (recGr.next()) {
+    data.recentTickets.push({
+        sys_id: recGr.getUniqueValue(),
+        number: recGr.getValue("number"),
+        short_description: recGr.getValue("short_description"),
+        state_label: recGr.getDisplayValue("state"),
+        created: recGr.getDisplayValue("sys_created_on")
+    });
+}
+var catGr = new GlideRecordSecure("x_2045830_sitsd_category");
+catGr.addQuery("active", true);
+catGr.addNullQuery("parent_category");
+catGr.orderBy("name");
+catGr.setLimit(8);
+catGr.query();
+while (catGr.next()) {
+    var nm = catGr.getValue("name") || "";
+    data.categories.push({ name: nm, key: nm.toLowerCase().split(" ")[0], description: catGr.getValue("description") || "Open a ticket" });
+}]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:53:34</sys_created_on>
+        <sys_id>87a19ae9c34d53109bcbb0cc0501319d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Home Hub</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_87a19ae9c34d53109bcbb0cc0501319d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:53:34</sys_updated_on>
+        <template><![CDATA[<div class="sitsd-hero">
+  <h2>Welcome back, {{::data.userName}}</h2>
+  <p style="opacity:.92;margin-bottom:18px;">Search our Knowledge Base, report an IT issue, or request new equipment and access.</p>
+  <form ng-submit="c.searchKB()" class="input-group input-group-lg" style="max-width:640px;">
+    <input type="text" class="form-control" ng-model="c.kbQuery" placeholder="Search knowledge articles (e.g., VPN, password, Outlook)...">
+    <span class="input-group-btn"><button class="btn btn-default" type="submit" style="color:#0a3678;font-weight:600;"><i class="fa fa-search"></i> Search</button></span>
+  </form>
+  <div style="margin-top:18px;">
+    <a href="?id=sitsd_create_ticket" class="btn btn-default" style="color:#0a3678;font-weight:600;margin-right:10px;"><i class="fa fa-plus-circle"></i> Create Support Ticket</a>
+    <a href="?id=sitsd_catalog" class="btn btn-primary" style="border:1px solid #fff;"><i class="fa fa-shopping-bag"></i> Request a Service</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-7">
+    <div class="sitsd-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h4 style="margin:0;color:#0a3678;"><i class="fa fa-ticket"></i> My Open Tickets <span class="badge" style="background:#0b5ed7;">{{data.openCount}}</span></h4>
+        <a href="?id=sitsd_my_tickets">View All</a>
+      </div>
+      <div ng-if="data.openTickets.length === 0" class="text-muted">You have no open support tickets.</div>
+      <div class="list-group" style="margin-bottom:0;" ng-if="data.openTickets.length > 0">
+        <a class="list-group-item" ng-repeat="t in data.openTickets" href="?id=sitsd_ticket_detail&sys_id={{t.sys_id}}">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>{{t.number}} — {{t.short_description}}</strong>
+            <span class="label label-primary">{{t.state_label}}</span>
+          </div>
+          <small class="text-muted">Priority: {{t.priority_label}} | Updated: {{t.updated}}</small>
+        </a>
+      </div>
+    </div>
+    <div class="sitsd-card">
+      <h4 style="margin-top:0;color:#0a3678;"><i class="fa fa-history"></i> Recent Tickets</h4>
+      <div ng-if="data.recentTickets.length === 0" class="text-muted">No recent tickets found.</div>
+      <table class="table table-condensed" ng-if="data.recentTickets.length > 0">
+        <thead><tr><th>Number</th><th>Summary</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody><tr ng-repeat="r in data.recentTickets"><td><a href="?id=sitsd_ticket_detail&sys_id={{r.sys_id}}">{{r.number}}</a></td><td>{{r.short_description}}</td><td>{{r.state_label}}</td><td>{{r.created}}</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="sitsd-card">
+      <h4 style="margin-top:0;color:#0a3678;"><i class="fa fa-th-large"></i> Quick Support Categories</h4>
+      <div ng-if="data.categories.length === 0" class="text-muted">Categories will appear once configured.</div>
+      <div class="row">
+        <div class="col-xs-6" ng-repeat="cat in data.categories" style="margin-bottom:10px;">
+          <a href="?id=sitsd_create_ticket&category={{cat.key}}" class="btn btn-default btn-block text-left" style="white-space:normal;border-color:#dbe4f0;">
+            <strong style="color:#0b5ed7;">{{cat.name}}</strong><br><small class="text-muted">{{cat.description}}</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

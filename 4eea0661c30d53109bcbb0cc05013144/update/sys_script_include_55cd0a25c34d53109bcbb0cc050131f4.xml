@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketStateUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Validates allowed ticket state transitions, role authorization, resolution requirements, and reopen eligibility.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketStateUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketStateUtil = Class.create();
+TicketStateUtil.prototype = {
+    initialize: function() {},
+    TRANSITIONS: {
+        "new": ["assigned", "in_progress", "awaiting_approval", "cancelled"],
+        "assigned": ["in_progress", "awaiting_employee", "awaiting_approval", "resolved", "cancelled"],
+        "in_progress": ["assigned", "awaiting_employee", "awaiting_approval", "resolved", "cancelled"],
+        "awaiting_employee": ["in_progress", "assigned", "resolved", "cancelled"],
+        "awaiting_approval": ["assigned", "in_progress", "cancelled"],
+        "resolved": ["in_progress", "closed"],
+        "closed": [],
+        "cancelled": []
+    },
+    isValidTransition: function(fromState, toState) {
+        if (!fromState || fromState === toState) return true;
+        var allowed = this.TRANSITIONS[fromState];
+        if (!allowed) return false;
+        return allowed.indexOf(toState) !== -1;
+    },
+    canReopen: function(ticketGr, userId) {
+        if (!ticketGr || ticketGr.getValue("state") !== "resolved") return false;
+        var uid = userId || gs.getUserID();
+        var isOwner = (ticketGr.getValue("requested_for") === uid || ticketGr.getValue("opened_by") === uid);
+        var isStaff = gs.hasRole("x_2045830_sitsd.agent") || gs.hasRole("x_2045830_sitsd.manager") || gs.hasRole("x_2045830_sitsd.admin");
+        if (!isOwner && !isStaff) return false;
+        var windowDays = parseInt(gs.getProperty("x_2045830_sitsd.reopen_window_days", "7"), 10) || 7;
+        var resAtVal = ticketGr.getValue("resolved_at");
+        if (!resAtVal) return true;
+        var resAt = new GlideDateTime(resAtVal);
+        var cutoff = new GlideDateTime(resAt);
+        cutoff.addDaysUTC(windowDays);
+        return new GlideDateTime().getNumericValue() <= cutoff.getNumericValue();
+    },
+    validateResolution: function(ticketGr) {
+        if (!ticketGr) return { valid: false, message: "Missing ticket record." };
+        if (gs.nil(ticketGr.getValue("resolution_code")) || gs.nil(ticketGr.getValue("resolution_notes"))) {
+            return { valid: false, message: "Resolution Code and Resolution Notes are required before resolving a ticket." };
+        }
+        return { valid: true, message: "" };
+    },
+    type: "TicketStateUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:36:31</sys_created_on>
+        <sys_id>55cd0a25c34d53109bcbb0cc050131f4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TicketStateUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_55cd0a25c34d53109bcbb0cc050131f4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:36:31</sys_updated_on>
+    </sys_script_include>
+</record_update>

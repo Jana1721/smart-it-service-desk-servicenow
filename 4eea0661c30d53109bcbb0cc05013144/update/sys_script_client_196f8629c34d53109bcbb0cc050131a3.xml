@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description/>
+        <field/>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>SITSD Ticket Form Load &amp; Role Guard</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+    var isStaff = g_user.hasRole("x_2045830_sitsd.agent") || g_user.hasRole("x_2045830_sitsd.manager") || g_user.hasRole("x_2045830_sitsd.admin");
+    if (g_form.isNewRecord() && !g_form.getValue("requested_for")) {
+        g_form.setValue("requested_for", g_user.userID);
+    }
+    if (!isStaff) {
+        var internalFields = ["escalation_level", "sla_paused", "sla_paused_at", "sla_total_pause_ms", "response_due", "assignment_group", "assigned_to", "priority"];
+        for (var i = 0; i < internalFields.length; i++) {
+            g_form.setDisplay(internalFields[i], false);
+        }
+    }
+    var st = g_form.getValue("state");
+    if (st === "awaiting_employee") {
+        g_form.addInfoMessage("Action Required: The Service Desk is awaiting additional information from you.");
+    } else if (st === "resolved") {
+        g_form.addInfoMessage("This ticket is resolved. You may submit feedback or reopen within the configured reopen window.");
+    }
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:43:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>196f8629c34d53109bcbb0cc050131a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SITSD Ticket Form Load &amp; Role Guard</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_client_196f8629c34d53109bcbb0cc050131a3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:43:37</sys_updated_on>
+        <table>x_2045830_sitsd_ticket</table>
+        <type>onLoad</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

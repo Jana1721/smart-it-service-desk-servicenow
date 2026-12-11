@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="18cb0aadc30d53109bcbb0cc050131e3" label="Ticket Feedback" max_length="40" name="x_2045830_sitsd_feedback" type="collection">
+        <element label="Comments" max_length="4000" name="comments" type="string"/>
+        <element label="Rating" mandatory="true" max_length="40" name="rating" type="integer"/>
+        <element label="Submitted At" max_length="40" name="submitted_at" type="glide_date_time"/>
+        <element label="Employee" mandatory="true" max_length="40" name="employee" reference="sys_user" type="reference"/>
+        <element choice="3" label="Feedback Category" max_length="40" name="feedback_category" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Agent Professionalism" sequence="40" value="agent_professionalism"/>
+                <element inactive_on_update="false" label="Overall Satisfaction" sequence="10" value="overall"/>
+                <element inactive_on_update="false" label="Resolution Quality" sequence="30" value="resolution_quality"/>
+                <element inactive_on_update="false" label="Response Speed" sequence="20" value="response_speed"/>
+                <element inactive_on_update="false" label="Portal Experience" sequence="50" value="portal_experience"/>
+            </choice>
+        </element>
+        <element display="true" label="Ticket" mandatory="true" max_length="40" name="ticket" reference="x_2045830_sitsd_ticket" type="reference"/>
+    </element>
+</database>

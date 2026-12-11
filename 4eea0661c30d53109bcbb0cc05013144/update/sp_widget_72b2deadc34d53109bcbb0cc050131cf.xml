@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($sce) {
+    var c = this;
+    c.query = c.data.q || ""; c.cat = c.data.cat || "";
+    c.trust = function(h) { return $sce.trustAsHtml(h || ""); };
+    c.search = function() { c.server.get({ action: "search", q: c.query, cat: c.cat }).then(function(r) { c.data = r.data; }); };
+    c.openArticle = function(id) { c.server.get({ action: "view", sys_id: id, q: c.query, cat: c.cat }).then(function(r) { c.data = r.data; }); };
+    c.closeArticle = function() { c.data.activeArticle = null; };
+    c.vote = function(isHelpful) { c.server.get({ action: "vote", sys_id: c.data.activeArticle.sys_id, helpful: isHelpful, q: c.query, cat: c.cat }).then(function(r) { c.data = r.data; }); };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-knowledge-base</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Knowledge Base</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[var kbUtil = new KnowledgeSearchUtil();
+data.q = (input && input.q !== undefined) ? input.q : ($sp.getParameter("q") || "");
+data.cat = (input && input.cat !== undefined) ? input.cat : "";
+data.activeArticle = null;
+if (input && input.action === "view" && input.sys_id) {
+    kbUtil.recordView(input.sys_id);
+} else if (input && input.action === "vote" && input.sys_id) {
+    kbUtil.recordVote(input.sys_id, input.helpful === true);
+}
+if (input && (input.action === "view" || input.action === "vote") && input.sys_id) {
+    var rec = new GlideRecordSecure("x_2045830_sitsd_knowledge");
+    if (rec.get(input.sys_id) && rec.getValue("status") === "published") {
+        data.activeArticle = {
+            sys_id: rec.getUniqueValue(), number: rec.getValue("number"), title: rec.getValue("title"),
+            category_label: rec.getDisplayValue("category"), article_content: rec.getValue("article_content"),
+            view_count: parseInt(rec.getValue("view_count"), 10) || 0,
+            helpful_count: parseInt(rec.getValue("helpful_count"), 10) || 0,
+            not_helpful_count: parseInt(rec.getValue("not_helpful_count"), 10) || 0
+        };
+    }
+}
+data.articles = kbUtil.searchArticles(data.q, data.cat, 30);]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:58:12</sys_created_on>
+        <sys_id>72b2deadc34d53109bcbb0cc050131cf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Knowledge Base</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_72b2deadc34d53109bcbb0cc050131cf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:58:12</sys_updated_on>
+        <template><![CDATA[<div class="sitsd-card" style="margin-top:20px;">
+  <h3 style="margin-top:0;color:#0a3678;"><i class="fa fa-book"></i> IT Knowledge Base</h3>
+  <form ng-submit="c.search()" class="row" style="margin-bottom:16px;">
+    <div class="col-sm-6"><input type="text" class="form-control" ng-model="c.query" placeholder="Search published articles by title, keywords, or content..."></div>
+    <div class="col-sm-4"><select class="form-control" ng-model="c.cat"><option value="">All Categories</option><option value="hardware">Hardware</option><option value="software">Software</option><option value="network">Network</option><option value="access">Access</option><option value="email">Email</option><option value="security">Security</option><option value="other">Other</option></select></div>
+    <div class="col-sm-2"><button type="submit" class="btn btn-primary btn-block">Search</button></div>
+  </form>
+  <div ng-if="data.activeArticle" class="sitsd-card" style="background:#f8fafc;border-color:#0b5ed7;">
+    <button class="btn btn-default btn-sm pull-right" ng-click="c.closeArticle()">Back to Results</button>
+    <small class="text-muted">{{data.activeArticle.number}} | {{data.activeArticle.category_label}} | Views: {{data.activeArticle.view_count}}</small>
+    <h3 style="color:#0a3678;margin-top:6px;">{{data.activeArticle.title}}</h3>
+    <div ng-bind-html="c.trust(data.activeArticle.article_content)" style="margin:14px 0;"></div>
+    <hr>
+    <div>Was this article helpful? 
+      <button class="btn btn-success btn-xs" ng-click="c.vote(true)"><i class="fa fa-thumbs-up"></i> Yes ({{data.activeArticle.helpful_count}})</button> 
+      <button class="btn btn-default btn-xs" ng-click="c.vote(false)"><i class="fa fa-thumbs-down"></i> No ({{data.activeArticle.not_helpful_count}})</button>
+    </div>
+  </div>
+  <div ng-if="!data.activeArticle">
+    <div ng-if="data.articles.length === 0" class="alert alert-info">No published knowledge articles matched your search.</div>
+    <div class="list-group">
+      <a href="javascript:void(0)" class="list-group-item" ng-repeat="a in data.articles" ng-click="c.openArticle(a.sys_id)">
+        <span class="label label-primary pull-right">{{a.category_label}}</span>
+        <h4 class="list-group-item-heading" style="color:#0a3678;">{{a.title}}</h4>
+        <p class="list-group-item-text text-muted">{{a.short_description}}</p>
+        <small class="text-muted">{{a.number}} | Views: {{a.view_count}} | Helpful: {{a.helpful_count}}</small>
+      </a>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

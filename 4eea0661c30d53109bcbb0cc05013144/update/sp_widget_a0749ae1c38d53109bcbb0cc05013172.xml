@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() { var c = this; c.f = { days: "0", priority: "", group: "", state: "" }; c.refresh = function() { c.server.get(c.f).then(function(r) { c.data = r.data; }); }; };]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-manager-dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Manager Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[data.authorized = new TicketAccessUtil().isManager();
+if (!data.authorized) return;
+data.groups = [];
+var gg = new GlideRecord("sys_user_group"); gg.addActiveQuery(); gg.orderBy("name"); gg.setLimit(50); gg.query();
+while (gg.next()) { data.groups.push({ sys_id: gg.getUniqueValue(), name: gg.getValue("name") }); }
+var f = input || {};
+var gr = new GlideRecord("x_2045830_sitsd_ticket");
+if (f.priority) gr.addQuery("priority", f.priority);
+if (f.group) gr.addQuery("assignment_group", f.group);
+if (f.state) gr.addQuery("state", f.state);
+if (f.days && parseInt(f.days, 10) > 0) { var cdt = new GlideDateTime(); cdt.addDaysUTC(-parseInt(f.days, 10)); gr.addQuery("sys_created_on", ">=", cdt.getValue()); }
+gr.query();
+var kpi = { open:0, today:0, breached:0, total:0, backlog:0, reopened:0, respSum:0, respCnt:0, resSum:0, resCnt:0 };
+var byPri = {}, byCat = {}, byGrp = {};
+var todayStr = new GlideDate().getValue();
+var nowMs = new GlideDateTime().getNumericValue();
+while (gr.next()) {
+    kpi.total++;
+    var st = gr.getValue("state");
+    var cr = gr.getValue("sys_created_on") || "";
+    if (cr.indexOf(todayStr) === 0) kpi.today++;
+    if (st !== "resolved" && st !== "closed" && st !== "cancelled") {
+        kpi.open++;
+        if ((nowMs - new GlideDateTime(cr).getNumericValue()) > 86400000) kpi.backlog++;
+    }
+    if (gr.getValue("sla_breached") == "1") kpi.breached++;
+    if ((parseInt(gr.getValue("reopen_count"), 10) || 0) > 0) kpi.reopened++;
+    if (gr.getValue("first_response_at")) { kpi.respSum += (new GlideDateTime(gr.getValue("first_response_at")).getNumericValue() - new GlideDateTime(cr).getNumericValue()) / 60000; kpi.respCnt++; }
+    if (gr.getValue("resolved_at")) { kpi.resSum += (new GlideDateTime(gr.getValue("resolved_at")).getNumericValue() - new GlideDateTime(cr).getNumericValue()) / 3600000; kpi.resCnt++; }
+    var pLbl = gr.getDisplayValue("priority") || "Unset"; byPri[pLbl] = (byPri[pLbl] || 0) + 1;
+    var cLbl = gr.getDisplayValue("category") || "Other"; byCat[cLbl] = (byCat[cLbl] || 0) + 1;
+    var gLbl = gr.getDisplayValue("assignment_group") || "Unassigned"; byGrp[gLbl] = (byGrp[gLbl] || 0) + 1;
+}
+var fbAgg = new GlideAggregate("x_2045830_sitsd_feedback"); fbAgg.addAggregate("AVG", "rating"); fbAgg.query();
+var csatVal = fbAgg.next() ? parseFloat(fbAgg.getAggregate("AVG", "rating") || 0).toFixed(1) : "N/A";
+data.kpi = {
+    open: kpi.open, today: kpi.today, breached: kpi.breached, backlog: kpi.backlog, reopened: kpi.reopened,
+    slaPct: kpi.total ? Math.round(((kpi.total - kpi.breached) / kpi.total) * 100) : 100,
+    avgRespMin: kpi.respCnt ? Math.round(kpi.respSum / kpi.respCnt) : 0,
+    avgResHrs: kpi.resCnt ? (kpi.resSum / kpi.resCnt).toFixed(1) : "0.0",
+    csat: csatVal
+};
+data.byPriority = byPri; data.byCategory = byCat; data.byGroup = byGrp;]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 05:05:41</sys_created_on>
+        <sys_id>a0749ae1c38d53109bcbb0cc05013172</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Manager Dashboard</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_a0749ae1c38d53109bcbb0cc05013172</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:05:41</sys_updated_on>
+        <template><![CDATA[<div ng-if="!data.authorized" class="alert alert-danger" style="margin-top:24px;">Access Denied: Service Desk Manager or App Admin role required.</div>
+<div ng-if="data.authorized" style="margin-top:20px;">
+  <div class="sitsd-card">
+    <h3 style="margin-top:0;color:#0a3678;"><i class="fa fa-bar-chart"></i> Service Desk Manager Dashboard</h3>
+    <div class="row">
+      <div class="col-sm-3"><label>Date Range</label><select class="form-control" ng-model="c.f.days" ng-change="c.refresh()"><option value="0">All Time</option><option value="1">Today</option><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option></select></div>
+      <div class="col-sm-3"><label>Priority</label><select class="form-control" ng-model="c.f.priority" ng-change="c.refresh()"><option value="">All</option><option value="1">Critical</option><option value="2">High</option><option value="3">Medium</option><option value="4">Low</option></select></div>
+      <div class="col-sm-3"><label>Assignment Group</label><select class="form-control" ng-model="c.f.group" ng-change="c.refresh()"><option value="">All Groups</option><option ng-repeat="g in data.groups" value="{{g.sys_id}}">{{g.name}}</option></select></div>
+      <div class="col-sm-3"><label>State</label><select class="form-control" ng-model="c.f.state" ng-change="c.refresh()"><option value="">All States</option><option value="new">New</option><option value="assigned">Assigned</option><option value="in_progress">In Progress</option><option value="awaiting_employee">Awaiting Employee</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+    </div>
+  </div>
+  <div class="row text-center">
+    <div class="col-sm-2"><div class="sitsd-card"><h4>{{data.kpi.open}}</h4><small class="text-muted">Open Tickets</small></div></div>
+    <div class="col-sm-2"><div class="sitsd-card"><h4>{{data.kpi.today}}</h4><small class="text-muted">New Today</small></div></div>
+    <div class="col-sm-2"><div class="sitsd-card"><h4 style="color:#0b5ed7;">{{data.kpi.slaPct}}%</h4><small class="text-muted">SLA Compliance</small></div></div>
+    <div class="col-sm-2"><div class="sitsd-card"><h4 style="color:#d9534f;">{{data.kpi.breached}}</h4><small class="text-muted">SLA Breached</small></div></div>
+    <div class="col-sm-2"><div class="sitsd-card"><h4>{{data.kpi.avgRespMin}}m</h4><small class="text-muted">Avg 1st Response</small></div></div>
+    <div class="col-sm-2"><div class="sitsd-card"><h4>{{data.kpi.csat}} / 5</h4><small class="text-muted">CSAT Rating</small></div></div>
+  </div>
+  <div class="row">
+    <div class="col-md-4"><div class="sitsd-card"><h4 style="color:#0a3678;margin-top:0;">By Priority</h4><table class="table table-condensed"><tr ng-repeat="(k,v) in data.byPriority"><td>{{k}}</td><td class="text-right"><strong>{{v}}</strong></td></tr></table></div></div>
+    <div class="col-md-4"><div class="sitsd-card"><h4 style="color:#0a3678;margin-top:0;">By Category</h4><table class="table table-condensed"><tr ng-repeat="(k,v) in data.byCategory"><td>{{k}}</td><td class="text-right"><strong>{{v}}</strong></td></tr></table></div></div>
+    <div class="col-md-4"><div class="sitsd-card"><h4 style="color:#0a3678;margin-top:0;">By Group (Reopened: {{data.kpi.reopened}}, Backlog: {{data.kpi.backlog}}, Avg Res: {{data.kpi.avgResHrs}}h)</h4><table class="table table-condensed"><tr ng-repeat="(k,v) in data.byGroup"><td>{{k}}</td><td class="text-right"><strong>{{v}}</strong></td></tr></table></div></div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

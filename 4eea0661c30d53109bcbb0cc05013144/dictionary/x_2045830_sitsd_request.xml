@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="7fbb0aadc30d53109bcbb0cc05013129" label="Service Request" max_length="40" name="x_2045830_sitsd_request" type="collection">
+        <element label="Assigned To" max_length="40" name="assigned_to" reference="sys_user" type="reference"/>
+        <element label="Fulfilled Date" max_length="40" name="fulfilled_date" type="glide_date_time"/>
+        <element label="Requested Date" max_length="40" name="requested_date" type="glide_date_time"/>
+        <element label="Requested For" mandatory="true" max_length="40" name="requested_for" reference="sys_user" type="reference"/>
+        <element display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string" unique="true"/>
+        <element choice="1" default="submitted" label="State" max_length="40" name="state" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Cancelled" sequence="70" value="cancelled"/>
+                <element inactive_on_update="false" label="Rejected" sequence="60" value="rejected"/>
+                <element inactive_on_update="false" label="Approved" sequence="30" value="approved"/>
+                <element inactive_on_update="false" label="Submitted" sequence="10" value="submitted"/>
+                <element inactive_on_update="false" label="Fulfilled" sequence="50" value="fulfilled"/>
+                <element inactive_on_update="false" label="Awaiting Approval" sequence="20" value="awaiting_approval"/>
+                <element inactive_on_update="false" label="In Fulfillment" sequence="40" value="in_fulfillment"/>
+            </choice>
+        </element>
+        <element label="Assignment Group" max_length="40" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Catalog Item" mandatory="true" max_length="40" name="catalog_item" reference="x_2045830_sitsd_catalog" type="reference"/>
+        <element label="Short Description" mandatory="true" max_length="160" name="short_description" type="string"/>
+        <element label="Related Ticket" max_length="40" name="related_ticket" reference="x_2045830_sitsd_ticket" type="reference"/>
+        <element label="Approved Date" max_length="40" name="approved_date" type="glide_date_time"/>
+        <element label="Description" max_length="4000" name="description" type="string"/>
+        <element choice="1" default="not_requested" label="Approval" max_length="40" name="approval" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Requested" sequence="20" value="requested"/>
+                <element inactive_on_update="false" label="Rejected" sequence="40" value="rejected"/>
+                <element inactive_on_update="false" label="Approved" sequence="30" value="approved"/>
+                <element inactive_on_update="false" label="Not Requested" sequence="10" value="not_requested"/>
+            </choice>
+        </element>
+        <element label="Rejection Reason" max_length="1000" name="rejection_reason" type="string"/>
+        <element label="Requested By" max_length="40" name="requested_by" reference="sys_user" type="reference"/>
+    </element>
+</database>

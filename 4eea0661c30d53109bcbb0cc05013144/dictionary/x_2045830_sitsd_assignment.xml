@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1bbbc6adc30d53109bcbb0cc0501313e" label="Support Assignment Rule" max_length="40" name="x_2045830_sitsd_assignment" type="collection">
+        <element choice="3" label="Subcategory" max_length="40" name="subcategory" type="string">
+            <choice>
+                <element dependent_value="access" inactive_on_update="false" label="Application / Role Access" sequence="150" value="role_access"/>
+                <element dependent_value="network" inactive_on_update="false" label="Wired Network / LAN" sequence="110" value="lan"/>
+                <element dependent_value="security" inactive_on_update="false" label="Malware / Endpoint Alert" sequence="220" value="malware"/>
+                <element dependent_value="email" inactive_on_update="false" label="Calendar / Meetings" sequence="190" value="calendar"/>
+                <element dependent_value="other" inactive_on_update="false" label="Onboarding / Offboarding" sequence="260" value="onboarding"/>
+                <element dependent_value="software" inactive_on_update="false" label="Business Application" sequence="70" value="business_app"/>
+                <element dependent_value="hardware" inactive_on_update="false" label="Monitor / Peripherals" sequence="30" value="monitor"/>
+                <element dependent_value="security" inactive_on_update="false" label="Phishing / Suspicious Email" sequence="210" value="phishing"/>
+                <element dependent_value="email" inactive_on_update="false" label="Distribution List / Shared Mailbox" sequence="180" value="distribution_list"/>
+                <element dependent_value="access" inactive_on_update="false" label="Account Unlock" sequence="140" value="account_unlock"/>
+                <element dependent_value="network" inactive_on_update="false" label="Wi-Fi / Wireless" sequence="100" value="wifi"/>
+                <element dependent_value="other" inactive_on_update="false" label="General Inquiry" sequence="250" value="general"/>
+                <element dependent_value="software" inactive_on_update="false" label="Office / Productivity" sequence="60" value="office"/>
+                <element dependent_value="hardware" inactive_on_update="false" label="Desktop" sequence="20" value="desktop"/>
+                <element dependent_value="hardware" inactive_on_update="false" label="Laptop" sequence="10" value="laptop"/>
+                <element dependent_value="access" inactive_on_update="false" label="Password Reset" sequence="130" value="password_reset"/>
+                <element dependent_value="network" inactive_on_update="false" label="VPN" sequence="90" value="vpn"/>
+                <element dependent_value="security" inactive_on_update="false" label="Security Policy Inquiry" sequence="240" value="policy_exception"/>
+                <element dependent_value="email" inactive_on_update="false" label="Email Delivery / Spam" sequence="200" value="spam_phishing"/>
+                <element dependent_value="email" inactive_on_update="false" label="Outlook / Mail Client" sequence="170" value="outlook"/>
+                <element dependent_value="software" inactive_on_update="false" label="Operating System" sequence="50" value="os"/>
+                <element dependent_value="access" inactive_on_update="false" label="MFA / SSO" sequence="160" value="mfa"/>
+                <element dependent_value="network" inactive_on_update="false" label="Firewall / Routing" sequence="120" value="firewall"/>
+                <element dependent_value="security" inactive_on_update="false" label="Lost Device / Data Exposure" sequence="230" value="data_loss"/>
+                <element dependent_value="hardware" inactive_on_update="false" label="Printer / Scanner" sequence="40" value="printer"/>
+                <element dependent_value="software" inactive_on_update="false" label="Software Installation" sequence="80" value="install"/>
+            </choice>
+        </element>
+        <element label="Assignment Group" mandatory="true" max_length="40" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element choice="3" label="Priority" max_length="40" name="priority" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="Medium" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="Critical" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="High" sequence="20" value="2"/>
+            </choice>
+        </element>
+        <element default="100" label="Order" max_length="40" name="order" type="integer"/>
+        <element choice="3" label="Category" mandatory="true" max_length="40" name="category" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Email" sequence="50" value="email"/>
+                <element inactive_on_update="false" label="Access" sequence="40" value="access"/>
+                <element inactive_on_update="false" label="Network" sequence="30" value="network"/>
+                <element inactive_on_update="false" label="Hardware" sequence="10" value="hardware"/>
+                <element inactive_on_update="false" label="Other" sequence="70" value="other"/>
+                <element inactive_on_update="false" label="Security" sequence="60" value="security"/>
+                <element inactive_on_update="false" label="Software" sequence="20" value="software"/>
+            </choice>
+        </element>
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+    </element>
+</database>

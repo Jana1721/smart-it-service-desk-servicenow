@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketAccessUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Centralizes role and record-level authorization checks for tickets, internal work notes, and staff actions.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketAccessUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketAccessUtil = Class.create();
+TicketAccessUtil.prototype = {
+    initialize: function() {},
+    isAppAdmin: function() { return gs.hasRole("x_2045830_sitsd.admin") || gs.hasRole("admin"); },
+    isManager: function() { return gs.hasRole("x_2045830_sitsd.manager") || this.isAppAdmin(); },
+    isAgent: function() { return gs.hasRole("x_2045830_sitsd.agent") || this.isManager(); },
+    canViewInternalNotes: function() { return this.isAgent(); },
+    canReadTicket: function(ticketGr) {
+        if (!ticketGr || !ticketGr.isValidRecord()) return false;
+        if (this.isManager()) return true;
+        var uid = gs.getUserID();
+        if (ticketGr.getValue("requested_for") === uid || ticketGr.getValue("opened_by") === uid) return true;
+        if (this.isAgent()) {
+            if (ticketGr.getValue("assigned_to") === uid) return true;
+            var grp = ticketGr.getValue("assignment_group") || "";
+            if (!grp || gs.getUser().isMemberOf(grp)) return true;
+        }
+        return false;
+    },
+    canWriteTicket: function(ticketGr) {
+        if (!ticketGr || !ticketGr.isValidRecord()) return false;
+        if (this.isManager()) return true;
+        var uid = gs.getUserID();
+        if (this.isAgent()) {
+            var grp = ticketGr.getValue("assignment_group") || "";
+            return ticketGr.getValue("assigned_to") === uid || !grp || gs.getUser().isMemberOf(grp);
+        }
+        var state = ticketGr.getValue("state");
+        return (ticketGr.getValue("requested_for") === uid || ticketGr.getValue("opened_by") === uid) && state !== "closed" && state !== "cancelled";
+    },
+    type: "TicketAccessUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:37:59</sys_created_on>
+        <sys_id>fa1e4665c34d53109bcbb0cc050131a2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TicketAccessUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_fa1e4665c34d53109bcbb0cc050131a2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:37:59</sys_updated_on>
+    </sys_script_include>
+</record_update>

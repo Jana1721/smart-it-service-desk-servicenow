@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_2045830_sitsd_ticket</collection>
+        <condition/>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<br><hr><br>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>x_2045830_sitsd.ticket.escalated</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>event</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<div style="font-family:Segoe UI,Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #d9e2ec;border-radius:6px;overflow:hidden;">  <div style="background:#0b5ed7;color:#ffffff;padding:16px 24px;">    <h2 style="margin:0;font-size:18px;">Smart IT Service Desk — Ticket Escalated</h2>  </div>  <div style="padding:20px 24px;color:#1f2933;line-height:1.5;">    <p>This ticket is approaching its SLA target and has been escalated.</p>    <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">      <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;width:36%;"><strong>Reference #</strong></td><td style="padding:8px;border:1px solid #e5e7eb;">${number}</td></tr>      <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><strong>Summary</strong></td><td style="padding:8px;border:1px solid #e5e7eb;">${short_description}</td></tr>      <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><strong>Status</strong></td><td style="padding:8px;border:1px solid #e5e7eb;">${state}</td></tr>      <tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><strong>Assigned Group</strong></td><td style="padding:8px;border:1px solid #e5e7eb;">${assignment_group}</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;background:#f8fafc;"><strong>Priority</strong></td><td style="padding:8px;border:1px solid #e5e7eb;">${priority}</td></tr>    </table>    <p style="margin-top:20px;">      <a href="/smart-support?id=sitsd_ticket_detail&sys_id=${sys_id}" style="display:inline-block;background:#0b5ed7;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-weight:600;">View in Smart Support Portal</a>    </p>    <p style="font-size:12px;color:#6b7280;margin-top:20px;">This is an automated notification from Smart IT Service Desk. Internal work notes are never included in employee notifications.</p>  </div></div>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>SITSD 05 - Ticket Escalated</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields>assigned_to,assignment_group,assignment_group.manager</recipient_fields>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>[ESCALATION][${number}] SLA Warning: ${short_description}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:46:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6f105e69c34d53109bcbb0cc05013145</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SITSD 05 - Ticket Escalated</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sysevent_email_action_6f105e69c34d53109bcbb0cc05013145</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:46:47</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template/>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+</record_update>

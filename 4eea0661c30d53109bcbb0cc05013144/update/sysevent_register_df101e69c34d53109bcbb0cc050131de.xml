@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <caller_access/>
+        <derived_priority>100</derived_priority>
+        <description>Fired when a Service Request requires approval</description>
+        <event_name>x_2045830_sitsd.request.approval</event_name>
+        <fired_by>Business Rule / Flow Designer / Scheduled Job</fired_by>
+        <preserve_null_parm1>false</preserve_null_parm1>
+        <priority>100</priority>
+        <queue/>
+        <suffix>request.approval</suffix>
+        <sys_class_name>sysevent_register</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:46:46</sys_created_on>
+        <sys_id>df101e69c34d53109bcbb0cc050131de</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2045830_sitsd.request.approval</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sysevent_register_df101e69c34d53109bcbb0cc050131de</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:46:46</sys_updated_on>
+        <table>x_2045830_sitsd_request</table>
+    </sysevent_register>
+</record_update>

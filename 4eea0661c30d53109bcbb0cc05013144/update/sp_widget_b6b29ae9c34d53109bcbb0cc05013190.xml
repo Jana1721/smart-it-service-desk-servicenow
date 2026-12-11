@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.searchText = ""; c.catFilter = ""; c.selectedItem = null; c.requestDetails = "";
+    c.filtered = function() {
+        var q = (c.searchText || "").toLowerCase();
+        return (c.data.items || []).filter(function(it) {
+            var okCat = !c.catFilter || it.category === c.catFilter;
+            var okTxt = !q || (it.name || "").toLowerCase().indexOf(q) !== -1 || (it.short_description || "").toLowerCase().indexOf(q) !== -1;
+            return okCat && okTxt;
+        });
+    };
+    c.openItem = function(item) { c.selectedItem = item; c.requestDetails = ""; c.resultMsg = ""; };
+    c.submitRequest = function() {
+        c.server.get({ action: "submit", item_id: c.selectedItem.sys_id, details: c.requestDetails }).then(function(r) {
+            var res = r.data.submitResult || {};
+            c.resultOk = Boolean(res.success);
+            c.resultMsg = res.success ? ("Submitted " + res.number + ": " + res.message) : (res.message || "Error submitting request.");
+            if (res.success) c.selectedItem = null;
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-service-catalog</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Service Catalog</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[if (input && input.action === "submit") {
+    var res = new ServiceRequestUtil().createRequest(input.item_id, gs.getUserID(), input.details);
+    data.submitResult = res;
+}
+data.items = [];
+var gr = new GlideRecordSecure("x_2045830_sitsd_catalog");
+gr.addQuery("active", true);
+gr.orderBy("name");
+gr.query();
+while (gr.next()) {
+    data.items.push({
+        sys_id: gr.getUniqueValue(), name: gr.getValue("name"),
+        short_description: gr.getValue("short_description"), description: gr.getValue("description"),
+        category: gr.getValue("category"), category_label: gr.getDisplayValue("category"),
+        estimated_delivery: gr.getValue("estimated_delivery"),
+        approval_required: gr.getValue("approval_required") == "1"
+    });
+}]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:58:12</sys_created_on>
+        <sys_id>b6b29ae9c34d53109bcbb0cc05013190</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Service Catalog</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_b6b29ae9c34d53109bcbb0cc05013190</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:58:12</sys_updated_on>
+        <template><![CDATA[<div class="sitsd-card" style="margin-top:20px;">
+  <h3 style="margin-top:0;color:#0a3678;"><i class="fa fa-shopping-bag"></i> IT Service Catalog</h3>
+  <div class="row" style="margin-bottom:16px;">
+    <div class="col-sm-6"><input type="text" class="form-control" ng-model="c.searchText" placeholder="Search services (e.g., Laptop, VPN, Password)..."></div>
+    <div class="col-sm-4"><select class="form-control" ng-model="c.catFilter"><option value="">All Categories</option><option value="hardware">Hardware</option><option value="software">Software</option><option value="network">Network</option><option value="access">Access</option><option value="email">Email</option><option value="other">Other</option></select></div>
+  </div>
+  <div ng-if="c.resultMsg" class="alert" ng-class="c.resultOk ? 'alert-success' : 'alert-danger'">{{c.resultMsg}} <a ng-if="c.resultOk" href="?id=sitsd_my_requests">View My Requests</a></div>
+  <div ng-if="c.selectedItem" class="sitsd-card" style="background:#f8fafc;border-color:#0b5ed7;">
+    <h4 style="margin-top:0;color:#0a3678;">Request: {{c.selectedItem.name}}</h4>
+    <p>{{c.selectedItem.description || c.selectedItem.short_description}}</p>
+    <form ng-submit="c.submitRequest()">
+      <div class="form-group"><label>Business Justification / Details *</label><textarea class="form-control" rows="3" ng-model="c.requestDetails" required placeholder="Describe why you need this service or include required details..."></textarea></div>
+      <button type="submit" class="btn btn-primary">Submit Request</button> 
+      <button type="button" class="btn btn-default" ng-click="c.selectedItem = null">Cancel</button>
+    </form>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-6" ng-repeat="item in c.filtered()">
+      <div class="sitsd-card" style="min-height:210px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="label label-info pull-right">{{item.category_label}}</span>
+          <h4 style="color:#0a3678;margin-top:0;">{{item.name}}</h4>
+          <p class="text-muted">{{item.short_description}}</p>
+        </div>
+        <div>
+          <small class="text-muted" style="display:block;margin-bottom:8px;">Delivery: {{item.estimated_delivery || "Standard SLA"}} | {{item.approval_required ? "Approval Required" : "Direct Fulfillment"}}</small>
+          <button class="btn btn-primary btn-sm btn-block" ng-click="c.openItem(item)">Request Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

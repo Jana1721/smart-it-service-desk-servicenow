@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() { var c = this; c.navOpen = false; };]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sitsd-navbar { background: linear-gradient(90deg, #0a3678 0%, #0b5ed7 100%); border: none; border-radius: 0; margin-bottom: 0; box-shadow: 0 2px 8px rgba(10,54,120,0.18); }
+.sitsd-navbar .navbar-brand, .sitsd-navbar .navbar-nav &gt; li &gt; a, .sitsd-user-pill { color: #ffffff !important; font-weight: 500; }
+.sitsd-navbar .navbar-nav &gt; li &gt; a:hover { background: rgba(255,255,255,0.14) !important; border-radius: 4px; }
+.sitsd-brand { font-weight: 700 !important; font-size: 17px; letter-spacing: 0.2px; }
+.sitsd-navbar .navbar-toggle .icon-bar { background-color: #ffffff; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Header</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[data.userName = gs.getUserDisplayName();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:51:57</sys_created_on>
+        <sys_id>1f415ee1c34d53109bcbb0cc05013186</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Header</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_header_footer_1f415ee1c34d53109bcbb0cc05013186</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:51:57</sys_updated_on>
+        <template><![CDATA[<nav class="navbar navbar-default sitsd-navbar" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" ng-click="navOpen = !navOpen">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand sitsd-brand" href="?id=sitsd_home">
+        <i class="fa fa-shield"></i> Smart IT Service Desk
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" ng-class="{in: navOpen}">
+      <ul class="nav navbar-nav">
+        <li><a href="?id=sitsd_home">Home</a></li>
+        <li><a href="?id=sitsd_create_ticket">Create Ticket</a></li>
+        <li><a href="?id=sitsd_my_tickets">My Tickets</a></li>
+        <li><a href="?id=sitsd_catalog">Service Catalog</a></li>
+        <li><a href="?id=sitsd_kb">Knowledge Base</a></li>
+        <li><a href="?id=sitsd_my_requests">My Requests</a></li>
+        <li><a href="?id=sitsd_contact">Contact Support</a></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="navbar-text sitsd-user-pill"><i class="fa fa-user-circle"></i> {{::data.userName}}</li>
+      </ul>
+    </div>
+  </div>
+</nav>]]></template>
+    </sp_header_footer>
+</record_update>

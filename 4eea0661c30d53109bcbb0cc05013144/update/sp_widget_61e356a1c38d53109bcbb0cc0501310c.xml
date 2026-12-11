@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-my-requests</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support My Requests</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[data.requests = [];
+var uid = gs.getUserID();
+var gr = new GlideRecordSecure("x_2045830_sitsd_request");
+var q = gr.addQuery("requested_for", uid);
+q.addOrCondition("requested_by", uid);
+gr.orderByDesc("sys_created_on");
+gr.query();
+while (gr.next()) {
+    data.requests.push({
+        sys_id: gr.getUniqueValue(), number: gr.getValue("number"),
+        catalog_item: gr.getDisplayValue("catalog_item"),
+        approval: gr.getValue("approval"), approval_label: gr.getDisplayValue("approval"),
+        state: gr.getValue("state"), state_label: gr.getDisplayValue("state"),
+        assignment_group: gr.getDisplayValue("assignment_group"),
+        requested_date: gr.getDisplayValue("requested_date") || gr.getDisplayValue("sys_created_on"),
+        rejection_reason: gr.getValue("rejection_reason"),
+        related_ticket: gr.getValue("related_ticket")
+    });
+}]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 05:03:18</sys_created_on>
+        <sys_id>61e356a1c38d53109bcbb0cc0501310c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support My Requests</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_61e356a1c38d53109bcbb0cc0501310c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:03:18</sys_updated_on>
+        <template><![CDATA[<div class="sitsd-card" style="margin-top:20px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+    <h3 style="margin:0;color:#0a3678;"><i class="fa fa-check-square-o"></i> My Service Requests</h3>
+    <a href="?id=sitsd_catalog" class="btn btn-primary">Browse Service Catalog</a>
+  </div>
+  <div ng-if="data.requests.length === 0" class="alert alert-info">You have not submitted any service requests yet.</div>
+  <div class="table-responsive" ng-if="data.requests.length > 0">
+    <table class="table table-hover">
+      <thead><tr style="background:#f8fafc;"><th>Request #</th><th>Catalog Item</th><th>Approval</th><th>Status</th><th>Assigned Group</th><th>Requested</th><th>Details / Fulfillment</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="r in data.requests">
+          <td><strong>{{r.number}}</strong></td>
+          <td>{{r.catalog_item}}</td>
+          <td><span class="label" ng-class="{'label-success':r.approval=='approved','label-danger':r.approval=='rejected','label-warning':r.approval=='requested','label-default':r.approval=='not_requested'}">{{r.approval_label}}</span></td>
+          <td>{{r.state_label}}</td>
+          <td>{{r.assignment_group || "Pending"}}</td>
+          <td>{{r.requested_date}}</td>
+          <td>
+            <span ng-if="r.rejection_reason" class="text-danger">Rejected: {{r.rejection_reason}}</span>
+            <a ng-if="r.related_ticket" href="?id=sitsd_ticket_detail&sys_id={{r.related_ticket}}">View Fulfillment Ticket</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

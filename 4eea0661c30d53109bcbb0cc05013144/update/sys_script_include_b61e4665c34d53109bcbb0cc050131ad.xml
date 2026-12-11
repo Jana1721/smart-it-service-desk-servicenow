@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.KnowledgeSearchUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Provides ACL-enforced search, viewing, and helpfulness voting for Support Knowledge Articles.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>KnowledgeSearchUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var KnowledgeSearchUtil = Class.create();
+KnowledgeSearchUtil.prototype = {
+    initialize: function() {},
+    searchArticles: function(queryText, category, limit) {
+        var maxRows = parseInt(limit, 10) || 20;
+        var kb = new GlideRecordSecure("x_2045830_sitsd_knowledge");
+        kb.addQuery("status", "published");
+        if (category) kb.addQuery("category", category);
+        if (queryText) {
+            var qc = kb.addQuery("title", "CONTAINS", queryText);
+            qc.addOrCondition("short_description", "CONTAINS", queryText);
+            qc.addOrCondition("keywords", "CONTAINS", queryText);
+            qc.addOrCondition("article_content", "CONTAINS", queryText);
+        }
+        kb.orderByDesc("published_date");
+        kb.setLimit(maxRows);
+        kb.query();
+        var nowMs = new GlideDateTime().getNumericValue();
+        var results = [];
+        while (kb.next()) {
+            var exp = kb.getValue("expiry_date");
+            if (exp && new GlideDateTime(exp).getNumericValue() < nowMs) continue;
+            results.push({
+                sys_id: kb.getUniqueValue(),
+                number: kb.getValue("number"),
+                title: kb.getValue("title"),
+                short_description: kb.getValue("short_description"),
+                category: kb.getValue("category"),
+                category_label: kb.getDisplayValue("category"),
+                keywords: kb.getValue("keywords"),
+                published_date: kb.getDisplayValue("published_date"),
+                view_count: parseInt(kb.getValue("view_count"), 10) || 0,
+                helpful_count: parseInt(kb.getValue("helpful_count"), 10) || 0,
+                not_helpful_count: parseInt(kb.getValue("not_helpful_count"), 10) || 0
+            });
+        }
+        return results;
+    },
+    recordView: function(articleSysId) {
+        if (!articleSysId) return false;
+        var sec = new GlideRecordSecure("x_2045830_sitsd_knowledge");
+        if (!sec.get(articleSysId)) return false;
+        var kb = new GlideRecord("x_2045830_sitsd_knowledge");
+        if (kb.get(articleSysId)) {
+            var views = parseInt(kb.getValue("view_count"), 10) || 0;
+            kb.setValue("view_count", views + 1);
+            kb.update();
+            return true;
+        }
+        return false;
+    },
+    recordVote: function(articleSysId, isHelpful) {
+        if (!articleSysId) return null;
+        var sec = new GlideRecordSecure("x_2045830_sitsd_knowledge");
+        if (!sec.get(articleSysId) || sec.getValue("status") !== "published") return null;
+        var kb = new GlideRecord("x_2045830_sitsd_knowledge");
+        if (kb.get(articleSysId)) {
+            var field = isHelpful ? "helpful_count" : "not_helpful_count";
+            var cur = parseInt(kb.getValue(field), 10) || 0;
+            kb.setValue(field, cur + 1);
+            kb.update();
+            return {
+                helpful_count: parseInt(kb.getValue("helpful_count"), 10) || 0,
+                not_helpful_count: parseInt(kb.getValue("not_helpful_count"), 10) || 0
+            };
+        }
+        return null;
+    },
+    type: "KnowledgeSearchUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:37:59</sys_created_on>
+        <sys_id>b61e4665c34d53109bcbb0cc050131ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>KnowledgeSearchUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_b61e4665c34d53109bcbb0cc050131ad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:37:59</sys_updated_on>
+    </sys_script_include>
+</record_update>

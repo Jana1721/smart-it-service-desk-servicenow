@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time/>
+        <max_drift/>
+        <name>SITSD SLA Escalation &amp; Breach Monitor</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek/>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period>1970-01-01 00:15:00</run_period>
+        <run_start>2026-12-09 04:42:28</run_start>
+        <run_time/>
+        <run_type>periodically</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[(function monitorSLAs() {
+    var slaUtil = new TicketSLAUtil();
+    var nowMs = new GlideDateTime().getNumericValue();
+    var gr = new GlideRecord("x_2045830_sitsd_ticket");
+    gr.addQuery("state", "NOT IN", "resolved,closed,cancelled");
+    gr.addQuery("sla_paused", false);
+    gr.addNotNullQuery("due_date");
+    gr.query();
+    while (gr.next()) {
+        var createdMs = new GlideDateTime(gr.getValue("sys_created_on")).getNumericValue();
+        var dueMs = new GlideDateTime(gr.getValue("due_date")).getNumericValue();
+        var total = dueMs - createdMs;
+        var elapsed = nowMs - createdMs;
+        if (nowMs > dueMs && gr.getValue("sla_breached") != "1") {
+            gr.setValue("sla_breached", true);
+            gr.setValue("escalation_level", (parseInt(gr.getValue("escalation_level"), 10) || 0) + 1);
+            var cfg = slaUtil.getSLAConfig(gr.getValue("priority"));
+            if (cfg.escalationGroup) gr.setValue("assignment_group", cfg.escalationGroup);
+            gr.update();
+            gs.eventQueue("x_2045830_sitsd.ticket.sla_breached", gr, gr.getValue("assignment_group"), gr.getValue("number"));
+        } else if (total > 0 && (elapsed / total) >= 0.75 && (parseInt(gr.getValue("escalation_level"), 10) || 0) === 0) {
+            gr.setValue("escalation_level", 1);
+            var cfg2 = slaUtil.getSLAConfig(gr.getValue("priority"));
+            if (cfg2.escalationGroup) gr.setValue("assignment_group", cfg2.escalationGroup);
+            gr.update();
+            gs.eventQueue("x_2045830_sitsd.ticket.escalated", gr, gr.getValue("assignment_group"), gr.getValue("number"));
+        }
+    }
+})();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:42:28</sys_created_on>
+        <sys_id>6c2f8ee5c34d53109bcbb0cc05013108</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SITSD SLA Escalation &amp; Breach Monitor</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sysauto_script_6c2f8ee5c34d53109bcbb0cc05013108</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:42:28</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketSLAUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates response/resolution SLA due dates using cmn_schedule business hours and handles SLA pause/resume/breach.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketSLAUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketSLAUtil = Class.create();
+TicketSLAUtil.prototype = {
+    initialize: function() {},
+    _isTrue: function(v) { return v == "1" || v === "true" || v === true; },
+    getSLAConfig: function(priority) {
+        var pri = String(priority || "3");
+        var cfg = new GlideRecord("x_2045830_sitsd_sla_config");
+        cfg.addQuery("active", true);
+        cfg.addQuery("priority", pri);
+        cfg.setLimit(1);
+        cfg.query();
+        if (cfg.next()) {
+            return {
+                name: cfg.getValue("name"),
+                responseMinutes: parseInt(cfg.getValue("response_target_minutes"), 10) || 240,
+                resolutionMinutes: parseInt(cfg.getValue("resolution_target_minutes"), 10) || 960,
+                scheduleId: cfg.getValue("business_hours") || "",
+                escalationGroup: cfg.getValue("escalation_group") || ""
+            };
+        }
+        var defaults = {
+            "1": { name: "Default Critical", responseMinutes: 15, resolutionMinutes: 240, scheduleId: "", escalationGroup: "" },
+            "2": { name: "Default High", responseMinutes: 30, resolutionMinutes: 480, scheduleId: "", escalationGroup: "" },
+            "3": { name: "Default Medium", responseMinutes: 240, resolutionMinutes: 960, scheduleId: "", escalationGroup: "" },
+            "4": { name: "Default Low", responseMinutes: 480, resolutionMinutes: 2400, scheduleId: "", escalationGroup: "" }
+        };
+        return defaults[pri] || defaults["3"];
+    },
+    addBusinessMinutes: function(startGdt, minutes, scheduleId) {
+        var base = new GlideDateTime(startGdt);
+        var ms = (parseInt(minutes, 10) || 0) * 60 * 1000;
+        if (scheduleId) {
+            var sched = new GlideSchedule(scheduleId);
+            if (sched.isValid()) return sched.add(base, new GlideDuration(ms));
+        }
+        base.add(ms);
+        return base;
+    },
+    calculateTargets: function(ticketGr) {
+        if (!ticketGr) return;
+        var cfg = this.getSLAConfig(ticketGr.getValue("priority"));
+        var startGdt = new GlideDateTime();
+        if (!gs.nil(ticketGr.getValue("sys_created_on"))) startGdt = new GlideDateTime(ticketGr.getValue("sys_created_on"));
+        ticketGr.setValue("response_due", this.addBusinessMinutes(startGdt, cfg.responseMinutes, cfg.scheduleId).getValue());
+        ticketGr.setValue("due_date", this.addBusinessMinutes(startGdt, cfg.resolutionMinutes, cfg.scheduleId).getValue());
+    },
+    pauseSLA: function(ticketGr) {
+        if (!ticketGr || this._isTrue(ticketGr.getValue("sla_paused"))) return;
+        ticketGr.setValue("sla_paused", true);
+        ticketGr.setValue("sla_paused_at", new GlideDateTime().getValue());
+    },
+    resumeSLA: function(ticketGr) {
+        if (!ticketGr || !this._isTrue(ticketGr.getValue("sla_paused"))) return;
+        var pausedAtVal = ticketGr.getValue("sla_paused_at");
+        if (pausedAtVal) {
+            var pausedAt = new GlideDateTime(pausedAtVal);
+            var now = new GlideDateTime();
+            var cfg = this.getSLAConfig(ticketGr.getValue("priority"));
+            var pauseMs = 0;
+            if (cfg.scheduleId) {
+                var sched = new GlideSchedule(cfg.scheduleId);
+                pauseMs = sched.isValid() ? sched.duration(pausedAt, now).getNumericValue() : GlideDateTime.subtract(pausedAt, now).getNumericValue();
+            } else {
+                pauseMs = GlideDateTime.subtract(pausedAt, now).getNumericValue();
+            }
+            if (pauseMs > 0) {
+                var prevMs = parseInt(ticketGr.getValue("sla_total_pause_ms"), 10) || 0;
+                ticketGr.setValue("sla_total_pause_ms", prevMs + pauseMs);
+                if (!gs.nil(ticketGr.getValue("due_date"))) {
+                    var curDue = new GlideDateTime(ticketGr.getValue("due_date"));
+                    var newDue = this.addBusinessMinutes(curDue, Math.ceil(pauseMs / 60000), cfg.scheduleId);
+                    ticketGr.setValue("due_date", newDue.getValue());
+                }
+            }
+        }
+        ticketGr.setValue("sla_paused", false);
+        ticketGr.setValue("sla_paused_at", "");
+    },
+    isBreached: function(ticketGr) {
+        if (!ticketGr || this._isTrue(ticketGr.getValue("sla_paused"))) return false;
+        var state = ticketGr.getValue("state");
+        if (state === "resolved" || state === "closed" || state === "cancelled") return false;
+        var dueVal = ticketGr.getValue("due_date");
+        if (!dueVal) return false;
+        return new GlideDateTime().getNumericValue() > new GlideDateTime(dueVal).getNumericValue();
+    },
+    type: "TicketSLAUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:36:31</sys_created_on>
+        <sys_id>19cd0a25c34d53109bcbb0cc050131e2</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>TicketSLAUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_19cd0a25c34d53109bcbb0cc050131e2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:16:05</sys_updated_on>
+    </sys_script_include>
+</record_update>

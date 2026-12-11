@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="88cb0aadc30d53109bcbb0cc050131a5" label="Ticket Activity" max_length="40" name="x_2045830_sitsd_activity" type="collection">
+        <element label="Ticket" mandatory="true" max_length="40" name="ticket" reference="x_2045830_sitsd_ticket" type="reference"/>
+        <element label="Attachment Reference" max_length="255" name="attachment_reference" type="string"/>
+        <element label="Created At" max_length="40" name="created_at" type="glide_date_time"/>
+        <element label="Created By" max_length="40" name="created_by" reference="sys_user" type="reference"/>
+        <element choice="1" display="true" label="Activity Type" mandatory="true" max_length="40" name="activity_type" type="string">
+            <choice>
+                <element inactive_on_update="false" label="System Notification" sequence="50" value="system_notification"/>
+                <element inactive_on_update="false" label="Work Note" sequence="20" value="work_note"/>
+                <element inactive_on_update="false" label="Assignment Change" sequence="40" value="assignment_change"/>
+                <element inactive_on_update="false" label="Status Change" sequence="30" value="status_change"/>
+                <element inactive_on_update="false" label="Comment" sequence="10" value="comment"/>
+            </choice>
+        </element>
+        <element label="Message" mandatory="true" max_length="4000" name="message" type="string"/>
+        <element label="Is Internal" max_length="40" name="is_internal" type="boolean"/>
+    </element>
+</database>

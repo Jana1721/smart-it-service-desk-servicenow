@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketAssignmentUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Resolves assignment group from active rules/categories and balances assignment among active agents.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketAssignmentUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketAssignmentUtil = Class.create();
+TicketAssignmentUtil.prototype = {
+    initialize: function() {},
+    findAssignmentGroup: function(ticketGr) {
+        if (!ticketGr) return "";
+        var category = ticketGr.getValue("category") || "";
+        var subcategory = ticketGr.getValue("subcategory") || "";
+        var priority = ticketGr.getValue("priority") || "";
+        if (!category) return "";
+        var rule = new GlideRecord("x_2045830_sitsd_assignment");
+        rule.addQuery("active", true);
+        rule.addQuery("category", category);
+        rule.orderBy("order");
+        rule.query();
+        var bestScore = -1;
+        var bestGroup = "";
+        while (rule.next()) {
+            var rSub = rule.getValue("subcategory") || "";
+            var rPri = rule.getValue("priority") || "";
+            var rGrp = rule.getValue("assignment_group") || "";
+            if (!rGrp) continue;
+            if (rSub && rSub !== subcategory) continue;
+            if (rPri && rPri !== String(priority)) continue;
+            var score = 0;
+            if (rSub && rSub === subcategory) score += 2;
+            if (rPri && rPri === String(priority)) score += 1;
+            if (score > bestScore) {
+                bestScore = score;
+                bestGroup = rGrp;
+            }
+        }
+        if (bestGroup) return bestGroup;
+        var catGr = new GlideRecord("x_2045830_sitsd_category");
+        catGr.addQuery("active", true);
+        catGr.addQuery("name", "CONTAINS", category);
+        catGr.setLimit(1);
+        catGr.query();
+        if (catGr.next() && !gs.nil(catGr.getValue("default_assignment_group"))) {
+            return catGr.getValue("default_assignment_group");
+        }
+        return "";
+    },
+    findEligibleAgent: function(groupSysId) {
+        if (!groupSysId) return "";
+        var candidates = [];
+        var gm = new GlideRecord("sys_user_grmember");
+        gm.addQuery("group", groupSysId);
+        gm.addQuery("user.active", true);
+        gm.query();
+        while (gm.next()) {
+            var uid = gm.getValue("user");
+            if (uid) candidates.push(uid);
+        }
+        if (candidates.length === 0) return "";
+        var bestAgent = candidates[0];
+        var minLoad = 999999;
+        for (var i = 0; i < candidates.length; i++) {
+            var ga = new GlideAggregate("x_2045830_sitsd_ticket");
+            ga.addQuery("assigned_to", candidates[i]);
+            ga.addQuery("state", "NOT IN", "resolved,closed,cancelled");
+            ga.addAggregate("COUNT");
+            ga.query();
+            var cnt = ga.next() ? parseInt(ga.getAggregate("COUNT"), 10) : 0;
+            if (cnt < minLoad) {
+                minLoad = cnt;
+                bestAgent = candidates[i];
+            }
+        }
+        return bestAgent;
+    },
+    isUserActive: function(userSysId) {
+        if (!userSysId) return false;
+        var u = new GlideRecord("sys_user");
+        return u.get(userSysId) && (u.getValue("active") == "1" || u.getValue("active") === "true");
+    },
+    type: "TicketAssignmentUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:36:31</sys_created_on>
+        <sys_id>5dcd0a25c34d53109bcbb0cc050131dc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TicketAssignmentUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_5dcd0a25c34d53109bcbb0cc050131dc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:36:31</sys_updated_on>
+    </sys_script_include>
+</record_update>

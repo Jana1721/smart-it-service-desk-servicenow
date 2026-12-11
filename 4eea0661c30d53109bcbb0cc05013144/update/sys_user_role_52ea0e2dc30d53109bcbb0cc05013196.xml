@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Application Administrator role: manage Smart IT Service Desk categories, catalog, rules, notifications, reports, and app settings (scoped admin only, no global admin).</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>AiISnp9IGfVDGDCPqexdmbzSAg6auv9l6x9DR7or9LA=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_2045830_sitsd.admin</name>
+        <scoped_admin>true</scoped_admin>
+        <suffix>admin</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:24:01</sys_created_on>
+        <sys_id>52ea0e2dc30d53109bcbb0cc05013196</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2045830_sitsd.admin</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_user_role_52ea0e2dc30d53109bcbb0cc05013196</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:24:01</sys_updated_on>
+    </sys_user_role>
+</record_update>

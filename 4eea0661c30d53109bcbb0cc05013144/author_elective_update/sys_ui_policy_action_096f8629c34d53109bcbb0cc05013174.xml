@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="DELETE">
+        <cleared>false</cleared>
+        <disabled>true</disabled>
+        <field>resolved_at</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>ignore</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:43:36</sys_created_on>
+        <sys_id>096f8629c34d53109bcbb0cc05013174</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>resolved_at</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_ui_policy_action_096f8629c34d53109bcbb0cc05013174</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:43:36</sys_updated_on>
+        <table>x_2045830_sitsd_ticket</table>
+        <ui_policy display_value="SITSD Show &amp; Require Resolution Fields on Resolve">8d6f8629c34d53109bcbb0cc05013162</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=096f8629c34d53109bcbb0cc05013174"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</application>
+        <file_path/>
+        <instance_id>840f6de4eba5c7dccbbffceacad0cdf6</instance_id>
+        <instance_name>dev405459</instance_name>
+        <merge_base/>
+        <name>sys_ui_policy_action_096f8629c34d53109bcbb0cc05013174</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action"><sys_ui_policy_action action="INSERT_OR_UPDATE"><cleared>false</cleared><disabled>true</disabled><field>resolved_at</field><field_message/><field_message_type>none</field_message_type><mandatory>ignore</mandatory><sys_class_name>sys_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-09 04:43:36</sys_created_on><sys_id>096f8629c34d53109bcbb0cc05013174</sys_id><sys_mod_count>0</sys_mod_count><sys_name>resolved_at</sys_name><sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package><sys_policy/><sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope><sys_update_name>sys_ui_policy_action_096f8629c34d53109bcbb0cc05013174</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-09 04:43:36</sys_updated_on><table>x_2045830_sitsd_ticket</table><ui_policy display_value="SITSD Show &amp; Require Resolution Fields on Resolve">8d6f8629c34d53109bcbb0cc05013162</ui_policy><value/><value_action>ignore</value_action><visible>true</visible></sys_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=096f8629c34d53109bcbb0cc05013174"/></record_update>]]></payload>
+        <payload_hash>-691536206</payload_hash>
+        <record_name>resolved_at</record_name>
+        <reverted_from/>
+        <source>82eaca2dc30d53109bcbb0cc050131f3</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:43:36</sys_created_on>
+        <sys_id>456f8629c34d53109bcbb0cc05013179</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2591d376e0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:43:36</sys_updated_on>
+        <type>UI Policy Action</type>
+        <update_guid>016f86291a4d53106acb9162d6e15278</update_guid>
+        <update_guid_history>016f86291a4d53106acb9162d6e15278:-691536206</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:39:35</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_policy_action">sys_ui_policy_action</sys_db_object>
+        <sys_id>7d11b0fbdf714e78a26c670633ddd640</sys_id>
+        <sys_metadata>096f8629c34d53109bcbb0cc05013174</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>resolved_at</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_parent display_value="SITSD Show &amp; Require Resolution Fields on Resolve">8d6f8629c34d53109bcbb0cc05013162</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_scope_delete display_value="">80da1107162b4a6dbdfa0a00e668d5d1</sys_scope_delete>
+        <sys_update_name>sys_ui_policy_action_096f8629c34d53109bcbb0cc05013174</sys_update_name>
+        <sys_update_version display_value="sys_ui_policy_action_096f8629c34d53109bcbb0cc05013174">456f8629c34d53109bcbb0cc05013179</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:39:35</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

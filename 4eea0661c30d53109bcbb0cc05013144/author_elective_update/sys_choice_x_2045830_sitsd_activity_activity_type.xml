@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="activity_type" table="x_2045830_sitsd_activity" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>activity_type</element>
+            <name>x_2045830_sitsd_activity</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:41</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>activity_type</sys_name>
+            <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+            <sys_update_name>sys_choice_x_2045830_sitsd_activity_activity_type</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:41</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>activity_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Comment</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_activity</name>
+            <sequence>10</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:41</sys_updated_on>
+            <value>comment</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>activity_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Work Note</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_activity</name>
+            <sequence>20</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>work_note</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>activity_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Status Change</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_activity</name>
+            <sequence>30</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>status_change</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>activity_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Assignment Change</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_activity</name>
+            <sequence>40</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>assignment_change</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>activity_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>System Notification</label>
+            <language>en</language>
+            <name>x_2045830_sitsd_activity</name>
+            <sequence>50</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 04:30:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 04:30:42</sys_updated_on>
+            <value>system_notification</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

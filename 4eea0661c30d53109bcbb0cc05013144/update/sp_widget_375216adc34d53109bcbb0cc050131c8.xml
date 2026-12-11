@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($http) {
+    var c = this;
+    c.fb = { rating: "5", category: "overall", comments: "" };
+    c.addComment = function() {
+        c.server.get({ action: "comment", sys_id: c.data.ticket.sys_id, message: c.newComment }).then(function(r) { c.data = r.data; c.newComment = ""; });
+    };
+    c.reopenTicket = function() {
+        c.server.get({ action: "reopen", sys_id: c.data.ticket.sys_id }).then(function(r) { c.data = r.data; });
+    };
+    c.submitFeedback = function() {
+        c.server.get({ action: "feedback", sys_id: c.data.ticket.sys_id, rating: c.fb.rating, category: c.fb.category, comments: c.fb.comments }).then(function(r) { c.data = r.data; });
+    };
+    c.uploadAttachment = function() {
+        var el = document.getElementById("sitsdDetailFile");
+        if (!el || !el.files || !el.files.length) return;
+        var f = el.files[0];
+        $http.post("/api/now/attachment/file?table_name=x_2045830_sitsd_ticket&table_sys_id=" + c.data.ticket.sys_id + "&file_name=" + encodeURIComponent(f.name), f, {
+            headers: { "Content-Type": f.type || "application/octet-stream", "X-UserToken": window.g_ck }, transformRequest: angular.identity
+        }).then(function() { c.server.get({ sys_id: c.data.ticket.sys_id }).then(function(r) { c.data = r.data; }); });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sitsd-ticket-detail</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Smart Support Ticket Details</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[var sysId = $sp.getParameter("sys_id") || (input && input.sys_id);
+data.found = false;
+if (!sysId) return;
+var tkt = new GlideRecordSecure("x_2045830_sitsd_ticket");
+if (!tkt.get(sysId)) return;
+data.found = true;
+if (input && input.action === "comment" && input.message) {
+    var act = new GlideRecordSecure("x_2045830_sitsd_activity");
+    act.initialize();
+    act.setValue("ticket", sysId);
+    act.setValue("activity_type", "comment");
+    act.setValue("message", input.message);
+    act.setValue("is_internal", false);
+    act.insert();
+} else if (input && input.action === "reopen") {
+    if (new TicketStateUtil().canReopen(tkt, gs.getUserID())) {
+        tkt.setValue("state", "in_progress");
+        tkt.update();
+        tkt.get(sysId);
+    }
+} else if (input && input.action === "feedback" && input.rating) {
+    var fb = new GlideRecordSecure("x_2045830_sitsd_feedback");
+    fb.initialize();
+    fb.setValue("ticket", sysId);
+    fb.setValue("employee", gs.getUserID());
+    fb.setValue("rating", parseInt(input.rating, 10));
+    fb.setValue("feedback_category", input.category || "overall");
+    fb.setValue("comments", input.comments || "");
+    fb.insert();
+    tkt.get(sysId);
+}
+var st = tkt.getValue("state");
+data.ticket = {
+    sys_id: sysId, number: tkt.getValue("number"), short_description: tkt.getValue("short_description"),
+    description: tkt.getValue("description"), category: tkt.getDisplayValue("category"),
+    priority: tkt.getDisplayValue("priority"), state: st, state_label: tkt.getDisplayValue("state"),
+    assignment_group: tkt.getDisplayValue("assignment_group"),
+    resolution_code: tkt.getDisplayValue("resolution_code"), resolution_notes: tkt.getValue("resolution_notes")
+};
+var order = { new:1, assigned:2, awaiting_approval:2, in_progress:3, awaiting_employee:3, resolved:4, closed:5 };
+var curStep = order[st] || 1;
+data.timeline = [{label:"New",done:curStep>=1},{label:"Assigned",done:curStep>=2},{label:"In Progress",done:curStep>=3},{label:"Resolved",done:curStep>=4},{label:"Closed",done:curStep>=5}];
+data.canReopen = new TicketStateUtil().canReopen(tkt, gs.getUserID());
+data.comments = [];
+var actGr = new GlideRecordSecure("x_2045830_sitsd_activity");
+actGr.addQuery("ticket", sysId);
+actGr.addQuery("is_internal", false);
+actGr.orderByDesc("created_at");
+actGr.query();
+while (actGr.next()) {
+    data.comments.push({ created_by: actGr.getDisplayValue("created_by"), created_at: actGr.getDisplayValue("created_at"), type_label: actGr.getDisplayValue("activity_type"), message: actGr.getValue("message") });
+}
+data.attachments = [];
+var att = new GlideRecord("sys_attachment");
+att.addQuery("table_name", "x_2045830_sitsd_ticket");
+att.addQuery("table_sys_id", sysId);
+att.query();
+while (att.next()) { data.attachments.push({ sys_id: att.getUniqueValue(), file_name: att.getValue("file_name") }); }
+var fbChk = new GlideRecord("x_2045830_sitsd_feedback");
+fbChk.addQuery("ticket", sysId);
+fbChk.addQuery("employee", gs.getUserID());
+fbChk.query();
+data.hasFeedback = fbChk.next();
+data.existingRating = data.hasFeedback ? fbChk.getValue("rating") : "";]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:56:37</sys_created_on>
+        <sys_id>375216adc34d53109bcbb0cc050131c8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Support Ticket Details</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sp_widget_375216adc34d53109bcbb0cc050131c8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:56:37</sys_updated_on>
+        <template><![CDATA[<div ng-if="!data.found" class="alert alert-danger" style="margin-top:24px;">Ticket not found or you do not have permission to view it.</div>
+<div ng-if="data.found" style="margin-top:20px;">
+  <div class="sitsd-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div><h3 style="margin:0;color:#0a3678;">{{data.ticket.number}} — {{data.ticket.short_description}}</h3>
+      <small class="text-muted">Category: {{data.ticket.category}} | Priority: {{data.ticket.priority}} | Assigned Group: {{data.ticket.assignment_group || "Pending"}}</small></div>
+      <span class="label label-primary" style="font-size:13px;padding:6px 12px;">{{data.ticket.state_label}}</span>
+    </div>
+    <hr>
+    <div style="display:flex;justify-content:space-between;text-align:center;margin:16px 0;font-size:12px;">
+      <div ng-repeat="step in data.timeline" style="flex:1;padding:6px;border-bottom:3px solid {{step.done ? '#0b5ed7' : '#dbe4f0'}};color:{{step.done ? '#0a3678' : '#9aa5b1'}};font-weight:{{step.done ? '700' : '400'}};">{{step.label}}</div>
+    </div>
+    <p><strong>Description:</strong><br>{{data.ticket.description || "No additional description provided."}}</p>
+    <div ng-if="data.ticket.state === 'resolved' || data.ticket.state === 'closed'" class="alert alert-success">
+      <strong>Resolution ({{data.ticket.resolution_code}}):</strong> {{data.ticket.resolution_notes}}
+    </div>
+    <div ng-if="data.canReopen" style="margin-top:10px;">
+      <button class="btn btn-warning" ng-click="c.reopenTicket()"><i class="fa fa-undo"></i> Reopen Ticket</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-7">
+      <div class="sitsd-card">
+        <h4 style="margin-top:0;color:#0a3678;"><i class="fa fa-comments"></i> Public Comments & Updates</h4>
+        <div ng-if="c.msgError" class="alert alert-danger">{{c.msgError}}</div>
+        <div ng-if="data.comments.length === 0" class="text-muted">No comments yet.</div>
+        <div ng-repeat="cm in data.comments" style="border-left:3px solid #0b5ed7;padding:8px 12px;margin-bottom:10px;background:#f8fafc;">
+          <div><strong>{{cm.created_by}}</strong> <small class="text-muted">{{cm.created_at}} ({{cm.type_label}})</small></div>
+          <div>{{cm.message}}</div>
+        </div>
+        <form ng-if="data.ticket.state !== 'closed' && data.ticket.state !== 'cancelled'" ng-submit="c.addComment()" style="margin-top:14px;">
+          <textarea class="form-control" rows="3" ng-model="c.newComment" placeholder="Add a public comment for the Service Desk..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Post Comment</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="sitsd-card">
+        <h4 style="margin-top:0;color:#0a3678;"><i class="fa fa-paperclip"></i> Attachments</h4>
+        <div ng-if="data.attachments.length === 0" class="text-muted">No attachments uploaded.</div>
+        <ul class="list-unstyled" ng-if="data.attachments.length > 0">
+          <li ng-repeat="att in data.attachments" style="margin-bottom:6px;"><a href="/sys_attachment.do?sys_id={{att.sys_id}}" target="_blank"><i class="fa fa-file-o"></i> {{att.file_name}}</a></li>
+        </ul>
+        <div ng-if="data.ticket.state !== 'closed'" style="margin-top:10px;">
+          <input type="file" id="sitsdDetailFile" class="form-control">
+          <button class="btn btn-default btn-sm" style="margin-top:6px;" ng-click="c.uploadAttachment()">Upload Attachment</button>
+        </div>
+      </div>
+      <div class="sitsd-card" ng-if="data.ticket.state === 'resolved' || data.ticket.state === 'closed'">
+        <h4 style="margin-top:0;color:#0a3678;"><i class="fa fa-star"></i> Service Feedback</h4>
+        <div ng-if="data.hasFeedback" class="alert alert-info">Thank you! You rated this ticket <strong>{{data.existingRating}} / 5</strong>.</div>
+        <form ng-if="!data.hasFeedback" ng-submit="c.submitFeedback()">
+          <div class="form-group"><label>Rating (1-5)</label><select class="form-control" ng-model="c.fb.rating" required><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very Poor</option></select></div>
+          <div class="form-group"><label>Category</label><select class="form-control" ng-model="c.fb.category"><option value="overall">Overall Satisfaction</option><option value="response_speed">Response Speed</option><option value="resolution_quality">Resolution Quality</option><option value="agent_professionalism">Agent Professionalism</option></select></div>
+          <div class="form-group"><label>Comments</label><textarea class="form-control" rows="2" ng-model="c.fb.comments"></textarea></div>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

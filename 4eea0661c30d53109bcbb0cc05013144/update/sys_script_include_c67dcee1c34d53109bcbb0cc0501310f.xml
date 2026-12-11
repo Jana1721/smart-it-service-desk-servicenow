@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2045830_sitsd.TicketPriorityUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates ticket priority from impact and urgency using an ITIL-aligned 3x3 matrix.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TicketPriorityUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TicketPriorityUtil = Class.create();
+TicketPriorityUtil.prototype = {
+    initialize: function() {},
+    MATRIX: {
+        "1": { "1": "1", "2": "2", "3": "3" },
+        "2": { "1": "2", "2": "3", "3": "4" },
+        "3": { "1": "3", "2": "4", "3": "4" }
+    },
+    LABELS: { "1": "Critical", "2": "High", "3": "Medium", "4": "Low" },
+    calculatePriority: function(impact, urgency) {
+        var imp = this._norm(impact);
+        var urg = this._norm(urgency);
+        return this.MATRIX[imp][urg];
+    },
+    getPriorityLabel: function(priority) {
+        return this.LABELS[String(priority || "3")] || "Medium";
+    },
+    _norm: function(val) {
+        var s = String(val || "2");
+        return (s === "1" || s === "2" || s === "3") ? s : "2";
+    },
+    type: "TicketPriorityUtil"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:35:12</sys_created_on>
+        <sys_id>c67dcee1c34d53109bcbb0cc0501310f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TicketPriorityUtil</sys_name>
+        <sys_package display_value="Smart IT Service Desk" source="x_2045830_sitsd">4eea0661c30d53109bcbb0cc05013144</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart IT Service Desk">4eea0661c30d53109bcbb0cc05013144</sys_scope>
+        <sys_update_name>sys_script_include_c67dcee1c34d53109bcbb0cc0501310f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:35:12</sys_updated_on>
+    </sys_script_include>
+</record_update>

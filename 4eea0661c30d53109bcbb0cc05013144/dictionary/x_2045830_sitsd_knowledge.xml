@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="efbbc6adc30d53109bcbb0cc05013188" label="Support Knowledge Article" max_length="40" name="x_2045830_sitsd_knowledge" type="collection">
+        <element default="0" label="View Count" max_length="40" name="view_count" type="integer"/>
+        <element default="0" label="Not Helpful Count" max_length="40" name="not_helpful_count" type="integer"/>
+        <element label="Keywords" max_length="500" name="keywords" type="string"/>
+        <element choice="1" default="draft" label="Status" max_length="40" name="status" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Review" sequence="20" value="review"/>
+                <element inactive_on_update="false" label="Retired" sequence="40" value="retired"/>
+                <element inactive_on_update="false" label="Published" sequence="30" value="published"/>
+                <element inactive_on_update="false" label="Draft" sequence="10" value="draft"/>
+            </choice>
+        </element>
+        <element default="0" label="Helpful Count" max_length="40" name="helpful_count" type="integer"/>
+        <element label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string" unique="true"/>
+        <element label="Short Description" mandatory="true" max_length="300" name="short_description" type="string"/>
+        <element label="Article Content" max_length="65000" name="article_content" type="html"/>
+        <element label="Published Date" max_length="40" name="published_date" type="glide_date_time"/>
+        <element choice="1" default="not_requested" label="Approval" max_length="40" name="approval" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Rejected" sequence="40" value="rejected"/>
+                <element inactive_on_update="false" label="Not Requested" sequence="10" value="not_requested"/>
+                <element inactive_on_update="false" label="Requested" sequence="20" value="requested"/>
+                <element inactive_on_update="false" label="Approved" sequence="30" value="approved"/>
+            </choice>
+        </element>
+        <element display="true" label="Title" mandatory="true" max_length="200" name="title" type="string"/>
+        <element label="Author" max_length="40" name="author" reference="sys_user" type="reference"/>
+        <element label="Expiry Date" max_length="40" name="expiry_date" type="glide_date_time"/>
+        <element choice="3" label="Category" max_length="40" name="category" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Software" sequence="20" value="software"/>
+                <element inactive_on_update="false" label="Security" sequence="60" value="security"/>
+                <element inactive_on_update="false" label="Email" sequence="50" value="email"/>
+                <element inactive_on_update="false" label="Access" sequence="40" value="access"/>
+                <element inactive_on_update="false" label="Other" sequence="70" value="other"/>
+                <element inactive_on_update="false" label="Network" sequence="30" value="network"/>
+                <element inactive_on_update="false" label="Hardware" sequence="10" value="hardware"/>
+            </choice>
+        </element>
+    </element>
+</database>
